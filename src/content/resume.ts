@@ -255,23 +255,23 @@ export const resume: Resume = {
   moreProjects: [
     {
       slug: "walmart-sales",
-      title: "Walmart Sales Analytics Dashboard",
+      title: "Supermarket Sales Analytics Dashboard",
       date: "March 2026",
-      problem: "Which branches, product lines, and times of day drive Walmart sales?",
+      problem: "Which branches, product lines, and times of day drive a supermarket chain's sales?",
       approach:
-        "Explored 1,000 transactions across 3 branches with 20+ MySQL queries, then rebuilt the analysis as a Dockerized pipeline: Airflow loads the data into PostgreSQL, dbt models and tests it (22 tests), and the results feed an interactive dashboard with 5 KPI cards and 7 Chart.js visualizations.",
+        "Extended a public SQL tutorial on 1,000 transactions from a 3-branch supermarket chain into a Dockerized pipeline: Airflow loads the data into PostgreSQL, dbt models and tests it (22 tests), and the results feed an interactive dashboard with 5 KPI cards and 7 Chart.js visualizations.",
       results: [
         "Naypyitaw (Branch C) led revenue at $110,568, and Food & Beverages was the top product line at $56,145.",
         "Afternoon hours drove peak sales, with 454 transactions and ~$148K in revenue.",
       ],
-      stack: ["dbt", "Airflow", "Docker", "PostgreSQL", "MySQL", "SQL", "JavaScript", "Chart.js", "HTML", "CSS"],
+      stack: ["dbt", "Airflow", "Docker", "PostgreSQL", "SQL", "JavaScript", "Chart.js", "HTML", "CSS"],
       links: [
         { label: "GitHub", href: "https://github.com/DungLe-304/walmart-sales-analytics" },
         { label: "Live dashboard", href: "https://dungle-304.github.io/walmart-sales-analytics/walmart_dashboard.html" },
       ],
       image: {
         src: "/images/projects/walmart-analytics.png",
-        alt: "Walmart sales dashboard with KPI cards and charts for revenue by branch and product line, day of week, payment method, and time of day.",
+        alt: "Supermarket sales dashboard with KPI cards and charts for revenue by branch and product line, day of week, payment method, and time of day.",
         width: 1468,
         height: 1051,
       },

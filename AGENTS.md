@@ -105,7 +105,7 @@ Owner decisions (2026-11-24):
 ## Completed
 - Sepsis project added as the first featured project. SAT & Graduation Rate Analysis moved to "More projects" with its chart.
 - GPA updated to 3.79 on the site and the resume (owner-confirmed).
-- Walmart project text and stack now cover its dbt, Airflow, and Docker pipeline, which lives in the `walmart-sales-analytics` repo.
+- The former "Walmart" project is now "Supermarket Sales Analytics Dashboard", because the data is not Walmart's. It credits its source tutorial and covers the dbt, Airflow, and Docker pipeline. The repo (`walmart-sales-analytics`), slug, and image names are unchanged so links keep working.
 - Skills: added LightGBM and a Data Engineering group (ETL, Airflow, dbt, Docker, Azure, CI/CD), confirmed by the owner, on the site and the resume.
 - Resume: the sepsis project replaces the SAT project. The LaTeX source is kept outside the repo by the owner; `public/documents/dung-le-resume.pdf` is the compiled copy.
 - Reference brief, V1/V2 mockups, and design spec are in `docs/superpowers/`.
