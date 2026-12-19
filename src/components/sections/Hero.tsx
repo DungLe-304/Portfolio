@@ -3,8 +3,8 @@ import ButtonLink from "@/components/ui/ButtonLink";
 import { resume } from "@/content/resume";
 
 export default function Hero() {
-  const { name, alias, headline, availability, targetRoles, location, actions, portrait, education } = resume;
-  const [school, internship] = headline;
+  const { name, alias, headline, availability, intro, targetRoles, location, actions, portrait, education } = resume;
+  const [lead, emphasis] = headline;
 
   return (
     <section aria-labelledby="hero-heading" className="mx-auto w-full max-w-page px-5 pb-section-sm pt-10 sm:px-8 md:pt-20">
@@ -22,12 +22,13 @@ export default function Hero() {
           </h1>
 
           <p className="mt-3 max-w-statement font-display text-hero">
-            {school}. <em className="text-accent">{internship}.</em>
+            {lead} <em className="text-accent">{emphasis}.</em>
           </p>
+          <p className="mt-5 max-w-prose text-lg leading-relaxed">{intro}</p>
 
           <dl className="mt-7 grid gap-1.5 text-base">
             <div className="flex flex-wrap items-baseline gap-x-3">
-              <dt className="font-mono text-label uppercase text-muted">Target roles</dt>
+              <dt className="font-mono text-label uppercase text-muted">Also open to</dt>
               <dd className="font-medium">{targetRoles.join(" · ")}</dd>
             </div>
             <div className="flex flex-wrap items-baseline gap-x-3">
@@ -37,9 +38,9 @@ export default function Hero() {
           </dl>
 
           <ul className="mt-8 flex flex-wrap gap-2.5">
-            {actions.map((action) => (
+            {actions.map((action, index) => (
               <li key={action.href}>
-                <ButtonLink link={action} variant={action.download ? "primary" : "secondary"} />
+                <ButtonLink link={action} variant={index === 0 ? "primary" : "secondary"} />
               </li>
             ))}
           </ul>

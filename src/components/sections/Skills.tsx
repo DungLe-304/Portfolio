@@ -5,10 +5,11 @@ import SkillGrid from "@/components/ui/SkillGrid";
 import type { SkillUse } from "@/components/ui/SkillGrid";
 import { resume } from "@/content/resume";
 
-// Maps each skill to the projects whose stack lists it by exact name. No fuzzy matching,
+// Maps each skill to the projects whose stack or methods list it by exact name. No fuzzy matching,
 // so a skill links only where the resume itself pairs them.
 function buildUsage(): Record<string, SkillUse[]> {
-  const projects = [...resume.projects, ...resume.moreProjects];
+  const { research } = resume;
+  const projects = [{ ...research, stack: [...research.stack, ...research.methods] }, ...resume.projects, ...resume.moreProjects];
   const usage: Record<string, SkillUse[]> = {};
   for (const group of resume.skills) {
     for (const skill of group.items) {
@@ -21,7 +22,7 @@ function buildUsage(): Record<string, SkillUse[]> {
 
 export default function Skills() {
   return (
-    <ReportSection index="04" id="skills" label="Skills" glyph={<SectionGlyph name="nodes" />}>
+    <ReportSection index="04" id="skills" label="Methods & Tools" glyph={<SectionGlyph name="nodes" />}>
       <Reveal>
         <SkillGrid groups={resume.skills} usage={buildUsage()} />
       </Reveal>

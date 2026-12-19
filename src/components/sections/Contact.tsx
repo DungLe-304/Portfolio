@@ -23,7 +23,7 @@ export default function Contact({ className = "" }: ContactProps) {
     >
       <div className="grid gap-8 md:grid-cols-2 md:gap-12">
         <p className="max-w-prose text-lg leading-relaxed text-muted">
-          {availability}: {targetRoles.join(", ")}.
+          {availability}. Also open to {targetRoles.join(", ").toLowerCase()}.
           <br />
           {location}
         </p>

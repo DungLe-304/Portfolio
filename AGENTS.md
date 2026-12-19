@@ -5,7 +5,7 @@ Single source of truth for Claude Code and OpenAI Codex. `CLAUDE.md` only import
 # Part 1: Static Project Context
 
 ## Overview
-Single-page portfolio for Dung C. Le (a.k.a. Tony Le; Data Science, Truman State University), used for Data Analyst, Data Engineer, and Data Scientist internship applications.
+Single-page portfolio for Dung C. Le (a.k.a. Tony Le; Data Science, Truman State University), used for Summer 2027 applications: health data research first, healthcare data analyst internships second.
 The site is fully static: no API routes, database, or environment variables. It deploys on Vercel, with no `vercel.json` or CI config in the repo.
 
 ## Tech Stack
@@ -19,9 +19,10 @@ The site is fully static: no API routes, database, or environment variables. It 
 ```text
 src/app/                 Root layout, metadata, page, sitemap, robots, icon, Open Graph image, fonts/
 src/components/layout/   Navbar, Footer
-src/components/sections/ Hero, Highlights, Experience, Projects, Skills, Leadership, Honors, Education, Contact
-src/components/ui/       ReportSection, Reveal, ButtonLink, TextLink, Tabs, CountUp, StatGlyph, SectionGlyph,
-                         SkillGrid, CommandMenu, BarChart, ImageDialog, ThemeToggle, Mark, PrintExpand
+src/components/sections/ Hero, Research, Experience, Projects, Skills, Leadership, Honors, Education, Contact
+src/components/ui/       ReportSection, Reveal, ButtonLink, TextLink, SectionGlyph,
+                         SkillGrid, CommandMenu, BarChart, IntervalChart, ProjectMeta,
+                         ImageDialog, ThemeToggle, Mark, PrintExpand
 src/content/resume.ts    All typed site content
 src/styles/globals.css   Tailwind entry, theme variables, reveal and print styles
 src/types/               Ambient type declarations
@@ -50,8 +51,8 @@ There is no test runner. A change is verified when:
 ## Coding Conventions
 - **Content:** every fact comes from the owner's resume or an owner-confirmed item. Keep content in `src/content/resume.ts`, not in components.
 - **Components:** use TypeScript with explicit prop interfaces. Default to Server Components; add `"use client"` only when required.
-- **Sections:** wrap non-hero sections in `ui/ReportSection` (`variant="page"` for full sections, `"cell"` for the closing bento band). Use `ui/Reveal` for scroll motion. Content must stay visible without JavaScript and in print: tabs render every panel before hydration, and accordions use native `<details>` that open for print.
-- **Navigation:** anchors are `#highlights`, `#experience`, `#projects`, `#skills`, `#leadership`, `#honors`, `#education`, `#contact`. Nav links live in `resume.nav`.
+- **Sections:** wrap non-hero sections in `ui/ReportSection` (`variant="page"` for full sections, `"cell"` for the closing bento band). Use `ui/Reveal` for scroll motion. Content must stay visible without JavaScript and in print: accordions use native `<details>` that open for print.
+- **Navigation:** anchors are `#research`, `#experience`, `#projects`, `#skills`, `#leadership`, `#honors`, `#education`, `#contact`. Nav links live in `resume.nav`.
 - **Styling:** prefer Tailwind utilities over `@apply`. Use theme tokens only:
   - colors: `paper`, `surface`, `ink`, `muted`, `rule`, `accent`, `accent-soft`, `on-accent`, `chart`, `live`
   - type: `hero`, `title`, `card-title`, `item-title`, `stat`, `label`
@@ -93,7 +94,7 @@ Read this before starting work. Before ending a session, overwrite the sections 
 Claude Code (`claude-opus-5-5`), 2026-12-18
 
 ## Current Objective
-Add the sepsis early-warning project to the site and the resume (2026-12-18). Done, checked locally, and committed to `main`.
+Reposition the resume, GitHub profile, and site toward health data research (spec: `docs/superpowers/specs/2026-12-18-health-research-positioning-design.md`). Both resumes and the profile README are done. The site changes are committed to `main`.
 
 The "Paper-first" redesign (V2 of the Vercel × Anthropic blend) is live. It was merged into `main` through PR #1 (merge commit `9436d4e`), and the `redesign/blend` branch has been deleted.
 
@@ -103,7 +104,8 @@ Owner decisions (2026-11-24):
 - Visual changes only: every fact, number, link, and section stays.
 
 ## Completed
-- Sepsis project added as the first featured project. SAT & Graduation Rate Analysis moved to "More projects" with its chart.
+- Site: the sepsis project is a full-width Research section that replaces Highlights. All other projects use one compact card. Skills is now "Methods & Tools" (the anchor is still `#skills`).
+- Two resumes on the site: `dung-le-resume-research.pdf` (primary) and `dung-le-resume-health-data-analyst.pdf`. The older `dung-le-resume.pdf` stays so existing links work, but the site no longer links to it.
 - Azure Blob Storage added to the VinSmart Future role on the site and the resume (owner-confirmed).
 - GPA updated to 3.79 on the site and the resume (owner-confirmed).
 - The former "Walmart" project is now "Supermarket Sales Analytics Dashboard", because the data is not Walmart's. It credits its source tutorial and covers the dbt, Airflow, and Docker pipeline. The repo (`walmart-sales-analytics`), slug, and image names are unchanged so links keep working.
@@ -113,9 +115,8 @@ Owner decisions (2026-11-24):
 - Tokens and fonts (Geist, Geist Mono, Newsreader).
 - Rebuilt sections:
   - Navbar and hero
-  - Highlights bento with count-up
   - Experience accordion timeline
-  - Projects bento with tabs
+  - Projects (compact cards since 2026-12-18)
   - Skills linked to project stacks
   - Closing bento band
   - ⌘K menu
@@ -133,8 +134,9 @@ All work is committed on `main`. No work is in progress.
 2. **Portrait.** The bright blue backdrop of `avatar.jpg` still clashes with the cream. A version with a neutral or removed background would help.
 
 ## Immediate Next Steps
-1. Owner: check the live site in Safari and Firefox.
-2. Owner: consider a portrait with a neutral or removed background.
+1. Owner: send class year and expected graduation date, relevant coursework, and one or two sentences on why medicine. Add them to both resumes, the profile README, and the site.
+2. Owner: check the live site in Safari and Firefox.
+3. Owner: consider a portrait with a neutral or removed background.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

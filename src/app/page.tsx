@@ -4,10 +4,10 @@ import Contact from "@/components/sections/Contact";
 import Education from "@/components/sections/Education";
 import Experience from "@/components/sections/Experience";
 import Hero from "@/components/sections/Hero";
-import Highlights from "@/components/sections/Highlights";
 import Honors from "@/components/sections/Honors";
 import Leadership from "@/components/sections/Leadership";
 import Projects from "@/components/sections/Projects";
+import Research from "@/components/sections/Research";
 import Skills from "@/components/sections/Skills";
 import PrintExpand from "@/components/ui/PrintExpand";
 import { resume } from "@/content/resume";
@@ -24,7 +24,7 @@ export default function Home() {
       />
       <main id="main">
         <Hero />
-        <Highlights />
+        <Research />
         <Experience />
         <Projects />
         <Skills />

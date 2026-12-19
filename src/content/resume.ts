@@ -4,16 +4,6 @@ export interface ContentLink {
   download?: string;
 }
 
-// Decorative glyph for a stat tile. "dots" draws exactly `count` units, with the first `highlight` in the accent color.
-export type StatGlyph = { kind: "wave" } | { kind: "tokens" } | { kind: "dots"; count: number; highlight?: number };
-
-export interface Stat {
-  value: string;
-  label: string;
-  detail: string;
-  glyph?: StatGlyph;
-}
-
 export interface Role {
   title: string;
   org: string;
@@ -40,12 +30,6 @@ export interface BarChartData {
   note: string;
 }
 
-// Headline figures shown on a project card. Values and wording come from the project's results.
-export interface KeyResults {
-  figures: { value: string; label: string }[];
-  note: string;
-}
-
 export interface Project {
   slug: string;
   title: string;
@@ -58,7 +42,49 @@ export interface Project {
   links: ContentLink[];
   image?: ContentImage;
   chart?: BarChartData;
-  keyResults?: KeyResults;
+}
+
+export interface Estimate {
+  value: number;
+  low: number;
+  high: number;
+}
+
+// Point estimates with confidence intervals on one shared axis. Each row holds one estimate per series.
+export interface IntervalChartData {
+  title: string;
+  summary: string;
+  min: number;
+  max: number;
+  ticks: number[];
+  series: [string, string];
+  rows: { label: string; detail: string; estimates: [Estimate, Estimate] }[];
+  note: string;
+}
+
+export interface BeforeAfterTable {
+  title: string;
+  columns: [string, string];
+  rows: { label: string; cells: { before: string; after: string; highlight?: boolean }[] }[];
+  note: string;
+  takeaway: string;
+}
+
+export interface ResearchProject {
+  slug: string;
+  title: string;
+  context: string;
+  date: string;
+  question: string;
+  data: string;
+  chart: IntervalChartData;
+  impact: BeforeAfterTable;
+  findings: string[];
+  approach: string[];
+  limits: string[];
+  methods: string[];
+  stack: string[];
+  links: ContentLink[];
 }
 
 export interface SkillGroup {
@@ -81,6 +107,7 @@ export interface Resume {
   alias: string;
   headline: string[];
   availability: string;
+  intro: string;
   targetRoles: string[];
   location: string;
   summary: string;
@@ -88,7 +115,7 @@ export interface Resume {
   sections: ContentLink[];
   resumeLink: ContentLink;
   actions: ContentLink[];
-  stats: Stat[];
+  research: ResearchProject;
   experience: Role[];
   projects: Project[];
   moreProjects: Project[];
@@ -103,33 +130,41 @@ export interface Resume {
 }
 
 const resumeLink: ContentLink = {
-  label: "Resume (PDF)",
-  href: "/documents/dung-le-resume.pdf",
-  download: "DungLe_Resume.pdf",
+  label: "Research resume",
+  href: "/documents/dung-le-resume-research.pdf",
+  download: "DungLe_Resume_Research.pdf",
+};
+
+const industryResumeLink: ContentLink = {
+  label: "Industry resume",
+  href: "/documents/dung-le-resume-health-data-analyst.pdf",
+  download: "DungLe_Resume_HealthDataAnalyst.pdf",
 };
 
 export const resume: Resume = {
   name: "Dung C. Le",
   alias: "Tony Le",
-  headline: ["Data Science @ Truman State", "Former Data Analyst Intern @ VinSmart Future (Vingroup)"],
-  availability: "Seeking Summer 2027 internships",
-  targetRoles: ["Data Analyst", "Data Engineer", "Data Scientist"],
+  headline: ["Statistics and machine learning", "for health data"],
+  availability: "Seeking Summer 2027 research",
+  intro:
+    "I'm a Data Science student at Truman State University and a former data analyst intern at VinSmart Future (Vingroup). My latest project asks whether a sepsis early-warning model still works at a new hospital.",
+  targetRoles: ["Healthcare data analyst internships"],
   location: "Kirksville, MO · Open to relocation",
   summary:
-    "Data Science student at Truman State University and former Data Analyst Intern at Vingroup's VinSmart Future, working across Python, R, and SQL from data cleaning and statistical modeling to dashboard deployment.",
+    "Data Science student at Truman State University seeking a Summer 2027 research position in statistics and machine learning for health data.",
   nav: [
+    { label: "Research", href: "#research" },
     { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
-    { label: "Skills", href: "#skills" },
-    { label: "Honors", href: "#honors" },
+    { label: "Methods", href: "#skills" },
     { label: "Contact", href: "#contact" },
   ],
   // Every section anchor, in page order, for the command menu.
   sections: [
-    { label: "Highlights", href: "#highlights" },
+    { label: "Research", href: "#research" },
     { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
-    { label: "Skills", href: "#skills" },
+    { label: "Methods & Tools", href: "#skills" },
     { label: "Leadership", href: "#leadership" },
     { label: "Honors & Certifications", href: "#honors" },
     { label: "Education", href: "#education" },
@@ -138,16 +173,107 @@ export const resume: Resume = {
   resumeLink,
   actions: [
     resumeLink,
+    industryResumeLink,
     { label: "GitHub", href: "https://github.com/DungLe-304" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/dung-le430" },
     { label: "Email", href: "mailto:lechidung204@gmail.com" },
   ],
-  stats: [
-    { value: "2,200+", label: "recordings auto-labeled", detail: "Binary classifier, VinSmart Future", glyph: { kind: "wave" } },
-    { value: "200+", label: "calls benchmarked", detail: "Gipformer vs. Gemini ASR", glyph: { kind: "tokens" } },
-    { value: "185", label: "buildings analyzed", detail: "Top 10: ~7.3 MW of solar", glyph: { kind: "dots", count: 185, highlight: 10 } },
-    { value: "40+", label: "students tutored", detail: "Precalculus through Calculus II", glyph: { kind: "dots", count: 40 } },
-  ],
+  // Figures come from results/summary/summary_results.csv in the project repo.
+  research: {
+    slug: "sepsis",
+    title: "Sepsis Early-Warning Models Across Two Hospitals",
+    context: "Independent project",
+    date: "December 2026",
+    question: "Does a model that predicts sepsis at one hospital still work at another?",
+    data: "Hourly records of 40,336 intensive-care patients from two US hospital systems (PhysioNet 2019).",
+    chart: {
+      title: "How well each model ranks sepsis risk (AUROC)",
+      summary:
+        "AUROC with 95% confidence intervals. Hospital A patients: model trained at the other hospital 0.744, on both hospitals 0.813, at the same hospital 0.820. Hospital B patients: 0.751, 0.838, 0.846.",
+      min: 0.7,
+      max: 0.9,
+      ticks: [0.7, 0.75, 0.8, 0.85, 0.9],
+      series: ["Hospital A patients", "Hospital B patients"],
+      rows: [
+        {
+          label: "Imported",
+          detail: "trained at the other hospital",
+          estimates: [
+            { value: 0.744, low: 0.724, high: 0.764 },
+            { value: 0.751, low: 0.721, high: 0.778 },
+          ],
+        },
+        {
+          label: "Combined",
+          detail: "trained on both hospitals",
+          estimates: [
+            { value: 0.813, low: 0.795, high: 0.832 },
+            { value: 0.838, low: 0.813, high: 0.861 },
+          ],
+        },
+        {
+          label: "Local",
+          detail: "trained at the same hospital",
+          estimates: [
+            { value: 0.82, low: 0.801, high: 0.838 },
+            { value: 0.846, low: 0.823, high: 0.868 },
+          ],
+        },
+      ],
+      note: "0.5 is chance and 1.0 is perfect. The axis starts at 0.70. Lines show 95% confidence intervals.",
+    },
+    impact: {
+      title: "What changes for patients",
+      columns: ["Hospital A", "Hospital B"],
+      rows: [
+        {
+          label: "Septic patients caught",
+          cells: [
+            { before: "89.1%", after: "88.5%" },
+            { before: "58.3%", after: "82.0%", highlight: true },
+          ],
+        },
+        {
+          label: "Non-septic patients alerted",
+          cells: [
+            { before: "71.4%", after: "47.9%", highlight: true },
+            { before: "25.0%", after: "26.5%" },
+          ],
+        },
+      ],
+      note: "Imported model → combined model",
+      takeaway: "Hospital B gains by catching more septic patients. Hospital A gains by raising far fewer false alerts.",
+    },
+    findings: [
+      "A model from the other hospital scored 0.08–0.10 lower in AUROC than one trained locally.",
+      "Training on both hospitals' data recovered about 92% of the gap, but needed labeled records from about 16,000 patients at the new hospital.",
+      "A new alert threshold from 1,000 labeled patients did not help.",
+    ],
+    approach: [
+      "Split data by patient and kept each hospital's test patients out of all training and tuning.",
+      "Wrote down metrics and hypotheses before each scoring run.",
+      "Compared LightGBM with logistic regression and simple clinical rules.",
+    ],
+    limits: [
+      "Two hospitals only, so the results may not carry over to a third.",
+      "Past records only. Nobody used these alerts in patient care.",
+      "The fixes were designed after the first test results and need confirmation on new data.",
+    ],
+    methods: [
+      "External validation",
+      "Calibration",
+      "Bootstrap CIs",
+      "Cross-validation",
+      "Missing-data handling",
+      "Logistic regression",
+      "Classification",
+    ],
+    stack: ["Python", "LightGBM", "scikit-learn", "SHAP"],
+    links: [
+      { label: "Project summary", href: "https://dungle-304.github.io/sepsis-external-validation/" },
+      { label: "Code", href: "https://github.com/DungLe-304/sepsis-external-validation" },
+    ],
+  },
   experience: [
     {
       title: "Data Analyst Intern, AI/Callbot Team",
@@ -188,39 +314,6 @@ export const resume: Resume = {
   ],
   projects: [
     {
-      slug: "sepsis",
-      title: "Sepsis Early-Warning Models Across Two Hospitals",
-      context: "Independent project",
-      date: "December 2026",
-      problem: "Does a model that predicts sepsis at one hospital still work at another, and if not, what recovers the loss?",
-      approach:
-        "Built models (LightGBM, scikit-learn) that predict sepsis hourly for 40,336 ICU patients at two hospitals and measured how well each transferred to the other. Compared them using held-out test sets, pre-specified comparisons, and bootstrap confidence intervals.",
-      results: [
-        "AUROC was 0.08–0.10 lower than a locally trained model.",
-        "Training on both hospitals' data recovered about 92% of the gap, but needed labeled records from about 16,000 patients at the new hospital.",
-        "Resetting the alert threshold on 1,000 labeled patients did not help.",
-      ],
-      stack: ["Python", "LightGBM", "scikit-learn"],
-      keyResults: {
-        figures: [
-          { value: "40,336", label: "ICU patients" },
-          { value: "0.08–0.10", label: "AUROC lost at a new hospital" },
-          { value: "~92%", label: "of the gap recovered" },
-        ],
-        note: "Gap vs. a locally trained model; recovered by training on both hospitals' data",
-      },
-      links: [
-        { label: "GitHub", href: "https://github.com/DungLe-304/sepsis-external-validation" },
-        { label: "Project summary", href: "https://dungle-304.github.io/sepsis-external-validation/" },
-      ],
-      image: {
-        src: "/images/projects/sepsis-auroc.png",
-        alt: "AUROC with 95% confidence intervals for models trained at the other hospital, on both hospitals, and at the same hospital. Hospital A: 0.744, 0.813, 0.820. Hospital B: 0.751, 0.838, 0.846.",
-        width: 1600,
-        height: 1000,
-      },
-    },
-    {
       slug: "roofwatt",
       title: "RoofWatt: AI Solar Lead Finder",
       context: "HackPrinceton",
@@ -233,14 +326,6 @@ export const resume: Resume = {
         "The top 10 represent ~7.3 MW of solar, ~$886K in annual savings, and ~3,400 t of CO₂ avoided per year.",
       ],
       stack: ["LangChain deepagents", "Gemini", "NREL PVWatts", "Streamlit", "pydeck"],
-      keyResults: {
-        figures: [
-          { value: "~7.3 MW", label: "of solar" },
-          { value: "~$886K", label: "in annual savings" },
-          { value: "~3,400 t", label: "of CO₂ avoided per year" },
-        ],
-        note: "Top 10 of the 185 buildings analyzed",
-      },
       links: [
         { label: "GitHub", href: "https://github.com/DungLe-304/roofwatt" },
         { label: "Live demo", href: "https://roofwatt.streamlit.app" },
@@ -309,16 +394,29 @@ export const resume: Resume = {
     },
   ],
   skills: [
-    { name: "Languages", items: ["Python", "R", "SQL", "Java", "JavaScript", "TypeScript", "HTML", "CSS"] },
-    { name: "Data & ML", items: ["pandas", "NumPy", "scikit-learn", "LightGBM", "PyTorch", "SciPy", "Statsmodels"] },
     {
-      name: "Statistics & Modeling",
-      items: ["EDA", "OLS", "Classification", "Model diagnostics", "Cross-validation", "Hypothesis testing"],
+      name: "Evaluation",
+      items: [
+        "External validation",
+        "Calibration",
+        "Bootstrap CIs",
+        "Cross-validation",
+        "Missing-data handling",
+        "Model diagnostics",
+      ],
+    },
+    { name: "Statistics & Modeling", items: ["EDA", "Hypothesis testing", "OLS", "Logistic regression", "Classification"] },
+    {
+      name: "Data & ML Libraries",
+      items: ["pandas", "NumPy", "scikit-learn", "LightGBM", "SHAP", "PyTorch", "SciPy", "Statsmodels"],
     },
     { name: "Data Engineering", items: ["ETL", "Airflow", "dbt", "Docker", "Azure", "CI/CD"] },
     {
-      name: "Tools & BI",
-      items: ["Jupyter", "Git", "GitHub", "FastAPI", "Flask", "MongoDB", "REST APIs", "Tableau", "Power BI", "Excel"],
+      name: "Languages & Tools",
+      items: [
+        "Python", "R", "SQL", "Java", "JavaScript", "TypeScript", "HTML", "CSS",
+        "Jupyter", "Git", "GitHub", "Tableau", "Power BI", "Excel", "FastAPI", "Flask", "MongoDB", "REST APIs",
+      ],
     },
   ],
   leadership: [
