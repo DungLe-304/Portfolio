@@ -254,6 +254,29 @@ export const resume: Resume = {
   ],
   moreProjects: [
     {
+      slug: "walmart-sales",
+      title: "Walmart Sales Analytics Dashboard",
+      date: "March 2026",
+      problem: "Which branches, product lines, and times of day drive Walmart sales?",
+      approach:
+        "Explored 1,000 transactions across 3 branches with 20+ MySQL queries, then rebuilt the analysis as a Dockerized pipeline: Airflow loads the data into PostgreSQL, dbt models and tests it (22 tests), and the results feed an interactive dashboard with 5 KPI cards and 7 Chart.js visualizations.",
+      results: [
+        "Naypyitaw (Branch C) led revenue at $110,568, and Food & Beverages was the top product line at $56,145.",
+        "Afternoon hours drove peak sales, with 454 transactions and ~$148K in revenue.",
+      ],
+      stack: ["dbt", "Airflow", "Docker", "PostgreSQL", "MySQL", "SQL", "JavaScript", "Chart.js", "HTML", "CSS"],
+      links: [
+        { label: "GitHub", href: "https://github.com/DungLe-304/walmart-sales-analytics" },
+        { label: "Live dashboard", href: "https://dungle-304.github.io/walmart-sales-analytics/walmart_dashboard.html" },
+      ],
+      image: {
+        src: "/images/projects/walmart-analytics.png",
+        alt: "Walmart sales dashboard with KPI cards and charts for revenue by branch and product line, day of week, payment method, and time of day.",
+        width: 1468,
+        height: 1051,
+      },
+    },
+    {
       slug: "sat-graduation",
       title: "SAT & Graduation Rate Analysis",
       date: "December 2025",
@@ -281,29 +304,6 @@ export const resume: Resume = {
           { label: "Private", value: 0.572 },
         ],
         note: "SAT × sector interaction not statistically significant (p=0.175)",
-      },
-    },
-    {
-      slug: "walmart-sales",
-      title: "Walmart Sales Analytics Dashboard",
-      date: "March 2025",
-      problem: "Which branches, product lines, and times of day drive Walmart sales?",
-      approach:
-        "Engineered a MySQL analytics pipeline on 1,000 transactions across 3 branches, with data cleaning, feature engineering, and 20+ EDA queries, then deployed an interactive dashboard with 5 KPI cards and 7 Chart.js visualizations.",
-      results: [
-        "Naypyitaw (Branch C) led revenue at $110,568, and Food & Beverages was the top product line at $56,145.",
-        "Afternoon hours drove peak sales, with 454 transactions and ~$148K in revenue.",
-      ],
-      stack: ["MySQL", "SQL", "JavaScript", "Chart.js", "HTML", "CSS"],
-      links: [
-        { label: "GitHub", href: "https://github.com/DungLe-304/walmart-sales-analytics" },
-        { label: "Live dashboard", href: "https://dungle-304.github.io/walmart-sales-analytics/walmart_dashboard.html" },
-      ],
-      image: {
-        src: "/images/projects/walmart-analytics.png",
-        alt: "Walmart sales dashboard with KPI cards and charts for revenue by branch and product line, day of week, payment method, and time of day.",
-        width: 1468,
-        height: 1051,
       },
     },
   ],
@@ -399,7 +399,7 @@ export const resume: Resume = {
   education: {
     school: "Truman State University",
     degree: "B.S. in Data Science, Minor in Mathematics",
-    gpa: "3.73 / 4.0",
+    gpa: "3.79 / 4.0",
     period: "August 2024 – Present",
     location: "Kirksville, MO",
   },
