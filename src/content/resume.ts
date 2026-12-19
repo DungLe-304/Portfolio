@@ -157,6 +157,7 @@ export const resume: Resume = {
         "Benchmarked two production ASR engines (Gipformer vs. Gemini) on 200+ labeled calls with a Python WER/CER pipeline and stakeholder dashboard; traced foreign-language errors to running mode (online vs. offline), not audio noise.",
         "Built a binary classifier to auto-label audio/transcript pairs as usable or unusable for ASR training, owning EDA through feature extraction and replacing manual review of 2,200+ recordings.",
         "Engineered a speaker-diarization pipeline (Pyannote) to segment unsegmented two-speaker call transcripts into agent and customer channels, enabling per-speaker WER analysis across 150+ labeled calls and revealing systematically higher error rates on customer-side audio than on agent-side.",
+        "Worked with Azure Blob Storage in the team's data workflows.",
       ],
     },
     {

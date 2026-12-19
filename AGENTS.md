@@ -104,6 +104,7 @@ Owner decisions (2026-11-24):
 
 ## Completed
 - Sepsis project added as the first featured project. SAT & Graduation Rate Analysis moved to "More projects" with its chart.
+- Azure Blob Storage added to the VinSmart Future role on the site and the resume (owner-confirmed).
 - GPA updated to 3.79 on the site and the resume (owner-confirmed).
 - The former "Walmart" project is now "Supermarket Sales Analytics Dashboard", because the data is not Walmart's. It credits its source tutorial and covers the dbt, Airflow, and Docker pipeline. The repo (`walmart-sales-analytics`), slug, and image names are unchanged so links keep working.
 - Skills: added LightGBM and a Data Engineering group (ETL, Airflow, dbt, Docker, Azure, CI/CD), confirmed by the owner, on the site and the resume.
