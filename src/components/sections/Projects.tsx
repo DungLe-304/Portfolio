@@ -145,6 +145,11 @@ function CompactProject({ project }: ProjectPartProps) {
             <li key={result}>{result}</li>
           ))}
         </ul>
+        {project.chart && (
+          <div className="max-w-prose">
+            <BarChart data={project.chart} />
+          </div>
+        )}
         <div className="mt-5 grid gap-3">
           <StackTags project={project} />
           <ProjectLinks project={project} />
@@ -182,9 +187,11 @@ export default function Projects() {
           More projects
           <span aria-hidden="true" className="h-px flex-1 bg-rule" />
         </h3>
-        {resume.moreProjects.map((project) => (
-          <CompactProject key={project.slug} project={project} />
-        ))}
+        <div className="grid gap-4">
+          {resume.moreProjects.map((project) => (
+            <CompactProject key={project.slug} project={project} />
+          ))}
+        </div>
       </Reveal>
     </ReportSection>
   );

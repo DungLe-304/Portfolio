@@ -90,9 +90,11 @@ When changing a skill or agent, update its counterpart in the same session.
 Read this before starting work. Before ending a session, overwrite the sections below so they describe the current state. Keep entries short, and leave history to git.
 
 ## Last Active Agent
-Claude Code (`claude-opus-5-5`), 2026-11-24
+Claude Code (`claude-opus-5-5`), 2026-12-18
 
 ## Current Objective
+Add the sepsis early-warning project to the site and the resume (2026-12-18). Done, checked locally, and committed to `main`.
+
 The "Paper-first" redesign (V2 of the Vercel × Anthropic blend) is live. It was merged into `main` through PR #1 (merge commit `9436d4e`), and the `redesign/blend` branch has been deleted.
 
 Owner decisions (2026-11-24):
@@ -101,6 +103,9 @@ Owner decisions (2026-11-24):
 - Visual changes only: every fact, number, link, and section stays.
 
 ## Completed
+- Sepsis project added as the first featured project. SAT & Graduation Rate Analysis moved to "More projects" with its chart.
+- Skills: added LightGBM and a Data Engineering group (ETL, Airflow, dbt, Docker, Azure, CI/CD), confirmed by the owner, on the site and the resume.
+- Resume: the sepsis project replaces the SAT project. The LaTeX source is kept outside the repo by the owner; `public/documents/dung-le-resume.pdf` is the compiled copy.
 - Reference brief, V1/V2 mockups, and design spec are in `docs/superpowers/`.
 - Tokens and fonts (Geist, Geist Mono, Newsreader).
 - Rebuilt sections:

@@ -187,6 +187,39 @@ export const resume: Resume = {
   ],
   projects: [
     {
+      slug: "sepsis",
+      title: "Sepsis Early-Warning Models Across Two Hospitals",
+      context: "Independent project",
+      date: "December 2026",
+      problem: "Does a model that predicts sepsis at one hospital still work at another, and if not, what recovers the loss?",
+      approach:
+        "Built models (LightGBM, scikit-learn) that predict sepsis hourly for 40,336 ICU patients at two hospitals and measured how well each transferred to the other. Compared them using held-out test sets, pre-specified comparisons, and bootstrap confidence intervals.",
+      results: [
+        "AUROC was 0.08–0.10 lower than a locally trained model.",
+        "Training on both hospitals' data recovered about 92% of the gap, but needed labeled records from about 16,000 patients at the new hospital.",
+        "Resetting the alert threshold on 1,000 labeled patients did not help.",
+      ],
+      stack: ["Python", "LightGBM", "scikit-learn"],
+      keyResults: {
+        figures: [
+          { value: "40,336", label: "ICU patients" },
+          { value: "0.08–0.10", label: "AUROC lost at a new hospital" },
+          { value: "~92%", label: "of the gap recovered" },
+        ],
+        note: "Gap vs. a locally trained model; recovered by training on both hospitals' data",
+      },
+      links: [
+        { label: "GitHub", href: "https://github.com/DungLe-304/sepsis-external-validation" },
+        { label: "Project summary", href: "https://dungle-304.github.io/sepsis-external-validation/" },
+      ],
+      image: {
+        src: "/images/projects/sepsis-auroc.png",
+        alt: "AUROC with 95% confidence intervals for models trained at the other hospital, on both hospitals, and at the same hospital. Hospital A: 0.744, 0.813, 0.820. Hospital B: 0.751, 0.838, 0.846.",
+        width: 1600,
+        height: 1000,
+      },
+    },
+    {
       slug: "roofwatt",
       title: "RoofWatt: AI Solar Lead Finder",
       context: "HackPrinceton",
@@ -218,6 +251,8 @@ export const resume: Resume = {
         height: 1003,
       },
     },
+  ],
+  moreProjects: [
     {
       slug: "sat-graduation",
       title: "SAT & Graduation Rate Analysis",
@@ -248,8 +283,6 @@ export const resume: Resume = {
         note: "SAT × sector interaction not statistically significant (p=0.175)",
       },
     },
-  ],
-  moreProjects: [
     {
       slug: "walmart-sales",
       title: "Walmart Sales Analytics Dashboard",
@@ -276,11 +309,12 @@ export const resume: Resume = {
   ],
   skills: [
     { name: "Languages", items: ["Python", "R", "SQL", "Java", "JavaScript", "TypeScript", "HTML", "CSS"] },
-    { name: "Data & ML", items: ["pandas", "NumPy", "scikit-learn", "PyTorch", "SciPy", "Statsmodels"] },
+    { name: "Data & ML", items: ["pandas", "NumPy", "scikit-learn", "LightGBM", "PyTorch", "SciPy", "Statsmodels"] },
     {
       name: "Statistics & Modeling",
       items: ["EDA", "OLS", "Classification", "Model diagnostics", "Cross-validation", "Hypothesis testing"],
     },
+    { name: "Data Engineering", items: ["ETL", "Airflow", "dbt", "Docker", "Azure", "CI/CD"] },
     {
       name: "Tools & BI",
       items: ["Jupyter", "Git", "GitHub", "FastAPI", "Flask", "MongoDB", "REST APIs", "Tableau", "Power BI", "Excel"],

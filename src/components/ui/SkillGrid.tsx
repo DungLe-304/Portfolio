@@ -13,8 +13,8 @@ interface SkillGridProps {
   usage: Record<string, SkillUse[]>;
 }
 
-// Bento rhythm on a 12-column grid: wide and narrow cells alternate between rows.
-const GROUP_SPANS = ["lg:col-span-5", "lg:col-span-7", "lg:col-span-7", "lg:col-span-5"];
+// Bento rhythm on a 12-column grid: wide and narrow cells alternate between rows, and the fifth cell fills the last row.
+const GROUP_SPANS = ["lg:col-span-5", "lg:col-span-7", "lg:col-span-7", "lg:col-span-5", "md:col-span-2 lg:col-span-12"];
 
 // Skills that appear by exact name in a project's stack can be hovered, focused, or tapped to
 // show those projects in the "Used in" cell. Other skills are plain tags.
