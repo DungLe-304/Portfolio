@@ -52,7 +52,7 @@ Rebuild the portfolio so it matches the 2027 resume and helps Dung C. Le (a.k.a.
 ## Information architecture
 
 1. **Hero:** name, a.k.a., "Data Science @ Truman State · Former Data Analyst Intern @ VinSmart Future (Vingroup)", Summer 2027 availability, open to relocation, and Resume, GitHub, LinkedIn, Email actions.
-2. **Highlights:** 2,200+ recordings auto-labeled; 200+ calls benchmarked; 185 buildings analyzed, with "Top 10: ~7.3 MW of solar" as its qualifier; 40+ students tutored.
+2. **Highlights:** 185 buildings analyzed, with "Top 10: ~7.3 MW of solar" as its qualifier; 40+ students tutored.
 3. **Experience timeline:** VinSmart Future (3 bullets), CodePath x Anthropic, CS 180 Grader / TA, Mathematics Tutor.
 4. **Projects:** case studies with problem, approach, results, stack, and links for RoofWatt and SAT & Graduation Rate. Walmart Sales Analytics sits under "More projects."
 5. **Skills:** exactly the resume's Languages, Data & ML, Statistics & Modeling, and Tools & BI, shown as tags.

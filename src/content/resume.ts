@@ -129,16 +129,16 @@ export interface Resume {
   siteUrl: string;
 }
 
-const resumeLink: ContentLink = {
-  label: "Research resume",
-  href: "/documents/dung-le-resume-research.pdf",
-  download: "DungLe_Resume_Research.pdf",
+const healthcareResumeLink: ContentLink = {
+  label: "Research Resume",
+  href: "/documents/DungLe_Resume_HealthcareResearch.pdf",
+  download: "DungLe_Resume_HealthcareResearch.pdf",
 };
 
-const industryResumeLink: ContentLink = {
-  label: "Industry resume",
-  href: "/documents/dung-le-resume-health-data-analyst.pdf",
-  download: "DungLe_Resume_HealthDataAnalyst.pdf",
+const generalResumeLink: ContentLink = {
+  label: "General Resume",
+  href: "/documents/DungLe_Resume.pdf",
+  download: "DungLe_Resume.pdf",
 };
 
 export const resume: Resume = {
@@ -170,10 +170,10 @@ export const resume: Resume = {
     { label: "Education", href: "#education" },
     { label: "Contact", href: "#contact" },
   ],
-  resumeLink,
+  resumeLink: healthcareResumeLink,
   actions: [
-    resumeLink,
-    industryResumeLink,
+    healthcareResumeLink,
+    generalResumeLink,
     { label: "GitHub", href: "https://github.com/DungLe-304" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/dung-le430" },
     { label: "Email", href: "mailto:lechidung204@gmail.com" },
@@ -280,14 +280,15 @@ export const resume: Resume = {
       org: "VinSmart Future (Vingroup)",
       period: "May 2026 – August 2026",
       bullets: [
-        "Benchmarked two production ASR engines (Gipformer vs. Gemini) on 200+ labeled calls with a Python WER/CER pipeline and stakeholder dashboard; traced foreign-language errors to running mode (online vs. offline), not audio noise.",
-        "Built a binary classifier to auto-label audio/transcript pairs as usable or unusable for ASR training, owning EDA through feature extraction and replacing manual review of 2,200+ recordings.",
-        "Engineered a speaker-diarization pipeline (Pyannote) to segment unsegmented two-speaker call transcripts into agent and customer channels, enabling per-speaker WER analysis across 150+ labeled calls and revealing systematically higher error rates on customer-side audio than on agent-side.",
-        "Worked with Azure Blob Storage in the team's data workflows.",
+        "Traced Gemini's wrong-language transcripts mainly to running mode (100% of calls online vs. 52% offline) by transcribing 46 calls by hand and labeling each for noise.",
+        "Found that Gipformer's word error rate was about half of Gemini's (0.32 vs. 0.65) by scoring both on 35 clean calls.",
+        "Attributed ~16% of 4,583 word errors to inconsistent spelling of filler words by sorting the errors in 54 calls by type; reported results in an HTML dashboard.",
+        "Measured a higher average word error rate for customers than for agents (4.1% vs. 1.8%) across 27 calls by building a Pyannote pipeline that separates and scores each speaker.",
+        "Explored 3,500 labeled audio/transcript pairs (74% usable) as groundwork for a planned classifier to screen training data.",
       ],
     },
     {
-      title: "AI Engineering Fellow",
+      title: "AI Engineering Fellow (Part-time, Remote)",
       org: "CodePath x Anthropic",
       period: "May 2026 – August 2026",
       bullets: [
@@ -318,12 +319,12 @@ export const resume: Resume = {
       title: "RoofWatt: AI Solar Lead Finder",
       context: "HackPrinceton",
       date: "November 2026",
-      problem: "Which Houston commercial rooftops make the strongest solar leads, ranked by payback?",
+      problem: "Which Houston office rooftops make the strongest solar leads, ranked by payback?",
       approach:
-        "Co-built an AI agent (LangChain deepagents, Gemini) that screens commercial buildings using CoStar property data and Vexcel aerial imagery, ranks rooftops by solar payback, and drafts proposals to building owners. Built the data pipeline, roof-area and financial models (NREL PVWatts energy output, savings, payback, CO₂ avoided), and a Streamlit/pydeck map.",
+        "Co-built an AI agent (LangChain deepagents, Gemini) that screens office buildings using CoStar property data and Vexcel aerial imagery, ranks rooftops by solar payback, and drafts proposals to building owners. Built the team's data layer, roof-area and financial models (NREL PVWatts energy output, savings, payback, CO₂ avoided), and a Streamlit/pydeck map.",
       results: [
         "Analyzed 185 buildings.",
-        "The top 10 represent ~7.3 MW of solar, ~$886K in annual savings, and ~3,400 t of CO₂ avoided per year.",
+        "The top 10 represent ~7.3 MW of solar, ~$886K in estimated annual savings, and ~3,400 t of CO₂ avoided per year.",
       ],
       stack: ["LangChain deepagents", "Gemini", "NREL PVWatts", "Streamlit", "pydeck"],
       links: [
@@ -428,7 +429,7 @@ export const resume: Resume = {
     },
     {
       title: "Vice President / Risk Manager",
-      org: "Truman ASA Student Chapter",
+      org: "American Statistical Association (ASA), Truman Student Chapter",
       period: "May 2026 – Present",
       bullets: [
         "Co-lead a 40+ member student chapter, organizing weekly study nights and hands-on workshops on data cleaning (R tidyverse, Python pandas) and statistical modeling; also serve as the chapter's Risk Manager.",
@@ -499,7 +500,7 @@ export const resume: Resume = {
     school: "Truman State University",
     degree: "B.S. in Data Science, Minor in Mathematics",
     gpa: "3.79 / 4.0",
-    period: "August 2024 – Present",
+    period: "Expected May 2028",
     location: "Kirksville, MO",
   },
   contactHeading: "Let's connect.",

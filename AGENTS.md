@@ -91,10 +91,10 @@ When changing a skill or agent, update its counterpart in the same session.
 Read this before starting work. Before ending a session, overwrite the sections below so they describe the current state. Keep entries short, and leave history to git.
 
 ## Last Active Agent
-Claude Code (`claude-opus-5-5`), 2026-12-18
+Claude Code (`claude-opus-5-6`), 2026-12-21
 
 ## Current Objective
-Reposition the resume, GitHub profile, and site toward health data research (spec: `docs/superpowers/specs/2026-12-18-health-research-positioning-design.md`). Both resumes and the profile README are done. The site changes are committed to `main`.
+Reposition the resume, GitHub profile, and site toward health data research (spec: `docs/superpowers/specs/2026-12-18-health-research-positioning-design.md`). Both resumes and the profile README are done. The site follows the owner's 2026-12-21 resumes, and those changes are committed to `main`.
 
 The "Paper-first" redesign (V2 of the Vercel × Anthropic blend) is live. It was merged into `main` through PR #1 (merge commit `9436d4e`), and the `redesign/blend` branch has been deleted.
 
@@ -105,12 +105,12 @@ Owner decisions (2026-11-24):
 
 ## Completed
 - Site: the sepsis project is a full-width Research section that replaces Highlights. All other projects use one compact card. Skills is now "Methods & Tools" (the anchor is still `#skills`).
-- Two resumes on the site: `dung-le-resume-research.pdf` (primary) and `dung-le-resume-health-data-analyst.pdf`. The older `dung-le-resume.pdf` stays so existing links work, but the site no longer links to it.
-- Azure Blob Storage added to the VinSmart Future role on the site and the resume (owner-confirmed).
+- Two resumes on the site: `DungLe_Resume_HealthcareResearch.pdf` ("Research Resume", primary) and `DungLe_Resume.pdf` ("General Resume"). The navbar text stays "Resume" because the longer label wraps at 768px. The unlinked `dung-le-resume.pdf` is a copy of `DungLe_Resume.pdf` so old links work; update both together.
+- VinSmart Future bullets match the resume word for word. The owner cannot support the earlier claims about this role, so do not restore them from git history.
 - GPA updated to 3.79 on the site and the resume (owner-confirmed).
 - The former "Walmart" project is now "Supermarket Sales Analytics Dashboard", because the data is not Walmart's. It credits its source tutorial and covers the dbt, Airflow, and Docker pipeline. The repo (`walmart-sales-analytics`), slug, and image names are unchanged so links keep working.
 - Skills: added LightGBM and a Data Engineering group (ETL, Airflow, dbt, Docker, Azure, CI/CD), confirmed by the owner, on the site and the resume.
-- Resume: the sepsis project replaces the SAT project. The LaTeX source is kept outside the repo by the owner; `public/documents/dung-le-resume.pdf` is the compiled copy.
+- Resume: the LaTeX source is kept outside the repo by the owner; the PDFs in `public/documents/` are the compiled copies.
 - Reference brief, V1/V2 mockups, and design spec are in `docs/superpowers/`.
 - Tokens and fonts (Geist, Geist Mono, Newsreader).
 - Rebuilt sections:
@@ -134,7 +134,7 @@ All work is committed on `main`. No work is in progress.
 2. **Portrait.** The bright blue backdrop of `avatar.jpg` still clashes with the cream. A version with a neutral or removed background would help.
 
 ## Immediate Next Steps
-1. Owner: send class year and expected graduation date, relevant coursework, and one or two sentences on why medicine. Add them to both resumes, the profile README, and the site.
+1. Owner: send one or two sentences on why medicine for the site and profile README, and decide whether to show the resume's coursework on the site.
 2. Owner: check the live site in Safari and Firefox.
 3. Owner: consider a portrait with a neutral or removed background.
 
