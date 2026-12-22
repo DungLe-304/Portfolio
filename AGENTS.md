@@ -121,7 +121,7 @@ Owner decisions (2026-12-22, replacing earlier ones on the same topics):
 - The former "Walmart" project is now "Supermarket Sales Analytics Dashboard", because the data is not Walmart's. It credits its source tutorial and covers the dbt, Airflow, and Docker pipeline. The repo is now `supermarket-sales-analytics`; the slug, image names, and `walmart_dashboard.html` file name are unchanged.
 - Skills: added LightGBM and a Data Engineering group (ETL, Airflow, dbt, Docker, CI/CD), confirmed by the owner. The current resumes do not list CI/CD.
 - RoofWatt counts: the agent screens 185 Houston office buildings and ranks the 171 large enough for solar.
-- Profile README (`DungLe-304/DungLe-304`): VinSmart bullets, Supermarket links, and RoofWatt counts match the above.
+- Profile README (`DungLe-304/DungLe-304`): target roles, VinSmart bullets, project table (RoofWatt, Agent Handoff, SAT, Supermarket), and toolkit icons (no Azure) match the site. Update both when a shared fact changes.
 - Resume: the LaTeX source is kept outside the repo by the owner; the PDFs in `public/documents/` are the compiled copies.
 - Reference brief, V1/V2 mockups, and design spec are in `docs/superpowers/`.
 - Tokens and fonts (Geist, Geist Mono, Newsreader).
@@ -146,11 +146,15 @@ All work is committed on `main`. No work is in progress.
 2. **Portrait.** The bright blue backdrop of `avatar.jpg` still clashes with the cream. A version with a neutral or removed background would help.
 3. **Old claims in git history.** Earlier commits still contain the removed VinSmart claims and old resume PDFs. History is not to be rewritten.
 4. **Unrendered field.** `Project.problem` in `src/content/resume.ts` is not displayed by any component.
+5. **RoofWatt demo sleeps.** `roofwatt.streamlit.app` goes to sleep without visitors and then shows a wake-up button instead of the app. It was asleep on 2026-12-22.
+6. **Link checks.** LinkedIn returns 999 to automated visitors. The owner treats that as passing.
 
 ## Immediate Next Steps
 1. Owner: send one or two sentences on why medicine for the site and profile README, and decide whether to show the resume's coursework on the site.
 2. Owner: check the live site in Safari and Firefox.
-3. Owner: consider a portrait with a neutral or removed background.
+3. Owner: wake the RoofWatt demo before sending applications.
+4. Owner: consider a portrait with a neutral or removed background.
+5. Optional: add an image for the Agent Handoff card, which has an empty right side on desktop. It needs only a file in `public/images/projects/` and an `image` entry in `resume.ts`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
