@@ -91,7 +91,7 @@ When changing a skill or agent, update its counterpart in the same session.
 Read this before starting work. Before ending a session, overwrite the sections below so they describe the current state. Keep entries short, and leave history to git.
 
 ## Last Active Agent
-Claude Code (`claude-opus-5-6`), 2026-12-21
+Claude Code (`claude-opus-5-6`), 2026-12-22
 
 ## Current Objective
 Reposition the resume, GitHub profile, and site toward health data research (spec: `docs/superpowers/specs/2026-12-18-health-research-positioning-design.md`). Both resumes and the profile README are done. The site follows the owner's 2026-12-21 resumes, and those changes are committed to `main`.
@@ -103,13 +103,19 @@ Owner decisions (2026-11-24):
 - The site is light by default for everyone. Dark mode applies only after the visitor toggles it.
 - Visual changes only: every fact, number, link, and section stays.
 
+Owner decisions (2026-12-21):
+- The healthcare resume is the primary download and the general resume is second.
+- Differences between the site and the resumes that the owner reviewed stay as they are: RoofWatt MW and CO₂ figures, SAT correlations, skills, the Supermarket project, and President's List are on the site but in neither resume. The Agent Handoff project and coursework are in a resume but not on the site.
+
 ## Completed
 - Site: the sepsis project is a full-width Research section that replaces Highlights. All other projects use one compact card. Skills is now "Methods & Tools" (the anchor is still `#skills`).
 - Two resumes on the site: `DungLe_Resume_HealthcareResearch.pdf` ("Research Resume", primary) and `DungLe_Resume.pdf` ("General Resume"). The navbar text stays "Resume" because the longer label wraps at 768px. The unlinked `dung-le-resume.pdf` is a copy of `DungLe_Resume.pdf` so old links work; update both together.
 - VinSmart Future bullets match the resume word for word. The owner cannot support the earlier claims about this role, so do not restore them from git history.
 - GPA updated to 3.79 on the site and the resume (owner-confirmed).
 - The former "Walmart" project is now "Supermarket Sales Analytics Dashboard", because the data is not Walmart's. It credits its source tutorial and covers the dbt, Airflow, and Docker pipeline. The repo is now `supermarket-sales-analytics`; the slug, image names, and `walmart_dashboard.html` file name are unchanged.
-- Skills: added LightGBM and a Data Engineering group (ETL, Airflow, dbt, Docker, Azure, CI/CD), confirmed by the owner, on the site and the resume.
+- Skills: added LightGBM and a Data Engineering group (ETL, Airflow, dbt, Docker, Azure, CI/CD), confirmed by the owner. The current resumes no longer list Azure or CI/CD.
+- RoofWatt counts: the agent screens 185 Houston office buildings and ranks the 171 large enough for solar.
+- Profile README (`DungLe-304/DungLe-304`): VinSmart bullets, Supermarket links, and RoofWatt counts match the above.
 - Resume: the LaTeX source is kept outside the repo by the owner; the PDFs in `public/documents/` are the compiled copies.
 - Reference brief, V1/V2 mockups, and design spec are in `docs/superpowers/`.
 - Tokens and fonts (Geist, Geist Mono, Newsreader).
@@ -132,6 +138,8 @@ All work is committed on `main`. No work is in progress.
 ## Known Issues
 1. **Browser coverage.** Automated checks ran in Chromium only. Safari and Firefox need a manual check, especially the `::details-content` accordion animation, which falls back to an instant open.
 2. **Portrait.** The bright blue backdrop of `avatar.jpg` still clashes with the cream. A version with a neutral or removed background would help.
+3. **Old claims in git history.** Earlier commits still contain the removed VinSmart claims and old resume PDFs. History is not to be rewritten.
+4. **Unrendered field.** `Project.problem` in `src/content/resume.ts` is not displayed by any component.
 
 ## Immediate Next Steps
 1. Owner: send one or two sentences on why medicine for the site and profile README, and decide whether to show the resume's coursework on the site.
