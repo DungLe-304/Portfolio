@@ -108,7 +108,7 @@ Owner decisions (2026-11-24):
 - Two resumes on the site: `DungLe_Resume_HealthcareResearch.pdf` ("Research Resume", primary) and `DungLe_Resume.pdf` ("General Resume"). The navbar text stays "Resume" because the longer label wraps at 768px. The unlinked `dung-le-resume.pdf` is a copy of `DungLe_Resume.pdf` so old links work; update both together.
 - VinSmart Future bullets match the resume word for word. The owner cannot support the earlier claims about this role, so do not restore them from git history.
 - GPA updated to 3.79 on the site and the resume (owner-confirmed).
-- The former "Walmart" project is now "Supermarket Sales Analytics Dashboard", because the data is not Walmart's. It credits its source tutorial and covers the dbt, Airflow, and Docker pipeline. The repo (`walmart-sales-analytics`), slug, and image names are unchanged so links keep working.
+- The former "Walmart" project is now "Supermarket Sales Analytics Dashboard", because the data is not Walmart's. It credits its source tutorial and covers the dbt, Airflow, and Docker pipeline. The repo is now `supermarket-sales-analytics`; the slug, image names, and `walmart_dashboard.html` file name are unchanged.
 - Skills: added LightGBM and a Data Engineering group (ETL, Airflow, dbt, Docker, Azure, CI/CD), confirmed by the owner, on the site and the resume.
 - Resume: the LaTeX source is kept outside the repo by the owner; the PDFs in `public/documents/` are the compiled copies.
 - Reference brief, V1/V2 mockups, and design spec are in `docs/superpowers/`.

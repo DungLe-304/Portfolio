@@ -353,8 +353,8 @@ export const resume: Resume = {
       ],
       stack: ["dbt", "Airflow", "Docker", "PostgreSQL", "SQL", "JavaScript", "Chart.js", "HTML", "CSS"],
       links: [
-        { label: "GitHub", href: "https://github.com/DungLe-304/walmart-sales-analytics" },
-        { label: "Live dashboard", href: "https://dungle-304.github.io/walmart-sales-analytics/walmart_dashboard.html" },
+        { label: "GitHub", href: "https://github.com/DungLe-304/supermarket-sales-analytics" },
+        { label: "Live dashboard", href: "https://dungle-304.github.io/supermarket-sales-analytics/walmart_dashboard.html" },
       ],
       image: {
         src: "/images/projects/walmart-analytics.png",
