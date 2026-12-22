@@ -5,7 +5,7 @@ Single source of truth for Claude Code and OpenAI Codex. `CLAUDE.md` only import
 # Part 1: Static Project Context
 
 ## Overview
-Single-page portfolio for Dung C. Le (a.k.a. Tony Le; Data Science, Truman State University), used for Summer 2027 applications: health data research first, healthcare data analyst internships second.
+Single-page portfolio for Dung C. Le (a.k.a. Tony Le; Data Science, Truman State University), used for Summer 2027 applications: health data research first; data analyst, data science and data engineering internships second.
 The site is fully static: no API routes, database, or environment variables. It deploys on Vercel, with no `vercel.json` or CI config in the repo.
 
 ## Tech Stack
@@ -105,7 +105,13 @@ Owner decisions (2026-11-24):
 
 Owner decisions (2026-12-21):
 - The healthcare resume is the primary download and the general resume is second.
-- Differences between the site and the resumes that the owner reviewed stay as they are: RoofWatt MW and CO₂ figures, SAT correlations, skills, the Supermarket project, and President's List are on the site but in neither resume. The Agent Handoff project and coursework are in a resume but not on the site.
+- Differences between the site and the resumes that the owner reviewed stay as they are: RoofWatt MW and CO₂ figures, the Supermarket project, and President's List are on the site but in neither resume. Coursework is in a resume but not on the site.
+
+Owner decisions (2026-12-22, replacing earlier ones on the same topics):
+- Target roles are data analyst, data science and data engineering internships. The headline, availability, and intro stay focused on health data research.
+- Agent Handoff is on the site, right after RoofWatt.
+- PyTorch, FastAPI, Flask, MongoDB, TypeScript, and Azure are removed from the site's skills. The other skills stay.
+- The SAT results lead with the 18.5-point public/private gap. The correlations (r) stay only in the chart.
 
 ## Completed
 - Site: the sepsis project is a full-width Research section that replaces Highlights. All other projects use one compact card. Skills is now "Methods & Tools" (the anchor is still `#skills`).
@@ -113,7 +119,7 @@ Owner decisions (2026-12-21):
 - VinSmart Future bullets match the resume word for word. The owner cannot support the earlier claims about this role, so do not restore them from git history.
 - GPA updated to 3.79 on the site and the resume (owner-confirmed).
 - The former "Walmart" project is now "Supermarket Sales Analytics Dashboard", because the data is not Walmart's. It credits its source tutorial and covers the dbt, Airflow, and Docker pipeline. The repo is now `supermarket-sales-analytics`; the slug, image names, and `walmart_dashboard.html` file name are unchanged.
-- Skills: added LightGBM and a Data Engineering group (ETL, Airflow, dbt, Docker, Azure, CI/CD), confirmed by the owner. The current resumes no longer list Azure or CI/CD.
+- Skills: added LightGBM and a Data Engineering group (ETL, Airflow, dbt, Docker, CI/CD), confirmed by the owner. The current resumes do not list CI/CD.
 - RoofWatt counts: the agent screens 185 Houston office buildings and ranks the 171 large enough for solar.
 - Profile README (`DungLe-304/DungLe-304`): VinSmart bullets, Supermarket links, and RoofWatt counts match the above.
 - Resume: the LaTeX source is kept outside the repo by the owner; the PDFs in `public/documents/` are the compiled copies.

@@ -148,7 +148,7 @@ export const resume: Resume = {
   availability: "Seeking Summer 2027 research",
   intro:
     "I'm a Data Science student at Truman State University and a former data analyst intern at VinSmart Future (Vingroup). My latest project asks whether a sepsis early-warning model still works at a new hospital.",
-  targetRoles: ["Healthcare data analyst internships"],
+  targetRoles: ["Data analyst, data science and data engineering internships"],
   location: "Kirksville, MO · Open to relocation",
   summary:
     "Data Science student at Truman State University seeking a Summer 2027 research position in statistics and machine learning for health data.",
@@ -341,6 +341,18 @@ export const resume: Resume = {
   ],
   moreProjects: [
     {
+      slug: "agent-handoff",
+      title: "Agent Handoff: Open-Source Toolkit for AI Coding Agents",
+      context: "Creator & Maintainer",
+      date: "December 2026",
+      problem: "How can different AI coding agents continue each other's work on the same project?",
+      approach:
+        "Kept three AI coding agents (Claude Code, OpenAI Codex, Google Antigravity) working from the same project history by building a zero-dependency toolkit around a shared handoff log.",
+      results: ["Shipped v1.1.1 as open source (MIT License) with CI and 68 tests."],
+      stack: ["Bash", "Git", "GitHub Actions", "Markdown"],
+      links: [{ label: "GitHub", href: "https://github.com/DungLe-304/multi-agent-setup" }],
+    },
+    {
       slug: "walmart-sales",
       title: "Supermarket Sales Analytics Dashboard",
       date: "March 2026",
@@ -371,8 +383,9 @@ export const resume: Resume = {
       approach:
         "Engineered an end-to-end Python analytics pipeline (pandas, SciPy, Statsmodels) on 47 U.S. colleges: data cleaning, SQL seed script, 7 analytical queries, regression diagnostics, Plotly charts, and a predict_grad_rate() function. Compared 20 public and 27 private institutions using Pearson correlation, OLS regression, and ANCOVA-style interaction modeling.",
       results: [
-        "Public schools showed a higher SAT-graduation correlation (r=0.701, p<0.001) than private schools (r=0.572, p<0.01).",
-        "The difference was not statistically significant (interaction term p=0.175).",
+        "Graduation rates were 18.5 points lower at public than at private colleges with the same SAT (95% CI 10.3–26.8, p < 0.001).",
+        "No single school drove the gap: it stayed at 17.1–20.7 points in leave-one-out refits and a rerun without 9 schools with imputed scores.",
+        "The SAT-graduation link did not differ significantly between public and private colleges (interaction p = 0.175).",
       ],
       stack: ["Python", "SQL", "pandas", "SciPy", "Statsmodels", "Plotly"],
       links: [{ label: "GitHub", href: "https://github.com/DungLe-304/graduation-rates-sat-analysis" }],
@@ -409,14 +422,14 @@ export const resume: Resume = {
     { name: "Statistics & Modeling", items: ["EDA", "Hypothesis testing", "OLS", "Logistic regression", "Classification"] },
     {
       name: "Data & ML Libraries",
-      items: ["pandas", "NumPy", "scikit-learn", "LightGBM", "SHAP", "PyTorch", "SciPy", "Statsmodels"],
+      items: ["pandas", "NumPy", "scikit-learn", "LightGBM", "SHAP", "SciPy", "Statsmodels"],
     },
-    { name: "Data Engineering", items: ["ETL", "Airflow", "dbt", "Docker", "Azure", "CI/CD"] },
+    { name: "Data Engineering", items: ["ETL", "Airflow", "dbt", "Docker", "CI/CD"] },
     {
       name: "Languages & Tools",
       items: [
-        "Python", "R", "SQL", "Java", "JavaScript", "TypeScript", "HTML", "CSS",
-        "Jupyter", "Git", "GitHub", "Tableau", "Power BI", "Excel", "FastAPI", "Flask", "MongoDB", "REST APIs",
+        "Python", "R", "SQL", "Java", "JavaScript", "HTML", "CSS",
+        "Jupyter", "Git", "GitHub", "Tableau", "Power BI", "Excel", "REST APIs",
       ],
     },
   ],
