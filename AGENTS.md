@@ -91,7 +91,7 @@ When changing a skill or agent, update its counterpart in the same session.
 Read this before starting work. Before ending a session, overwrite the sections below so they describe the current state. Keep entries short, and leave history to git.
 
 ## Last Active Agent
-Claude Code (`claude-opus-5-6`), 2026-12-22
+Claude Code (`claude-opus-5-6`), 2026-12-23
 
 ## Current Objective
 Reposition the resume, GitHub profile, and site toward health data research (spec: `docs/superpowers/specs/2026-12-18-health-research-positioning-design.md`). Both resumes and the profile README are done. The site follows the owner's 2026-12-21 resumes, and those changes are committed to `main`.
@@ -109,7 +109,7 @@ Owner decisions (2026-12-21):
 
 Owner decisions (2026-12-22, replacing earlier ones on the same topics):
 - Target roles are data analyst, data science and data engineering internships. The headline, availability, and intro stay focused on health data research.
-- Agent Handoff is on the site, right after RoofWatt.
+- Coding Agent Teamwork is on the site, right after RoofWatt.
 - PyTorch, FastAPI, Flask, MongoDB, TypeScript, and Azure are removed from the site's skills. The other skills stay.
 - The SAT results lead with the 18.5-point public/private gap. The correlations (r) stay only in the chart.
 
@@ -121,7 +121,7 @@ Owner decisions (2026-12-22, replacing earlier ones on the same topics):
 - The former "Walmart" project is now "Supermarket Sales Analytics Dashboard", because the data is not Walmart's. It credits its source tutorial and covers the dbt, Airflow, and Docker pipeline. The repo is now `supermarket-sales-analytics`; the slug, image names, and `walmart_dashboard.html` file name are unchanged.
 - Skills: added LightGBM and a Data Engineering group (ETL, Airflow, dbt, Docker, CI/CD), confirmed by the owner. The current resumes do not list CI/CD.
 - RoofWatt counts: the agent screens 185 Houston office buildings and ranks the 171 large enough for solar.
-- Profile README (`DungLe-304/DungLe-304`): target roles, VinSmart bullets, project table (RoofWatt, Agent Handoff, SAT, Supermarket), and toolkit icons (no Azure) match the site. Update both when a shared fact changes.
+- Profile README (`DungLe-304/DungLe-304`): target roles, VinSmart bullets, project table (RoofWatt, Coding Agent Teamwork, SAT, Supermarket), and toolkit icons (no Azure) match the site. Update both when a shared fact changes.
 - Resume: the LaTeX source is kept outside the repo by the owner; the PDFs in `public/documents/` are the compiled copies.
 - Reference brief, V1/V2 mockups, and design spec are in `docs/superpowers/`.
 - Tokens and fonts (Geist, Geist Mono, Newsreader).
@@ -154,7 +154,7 @@ All work is committed on `main`. No work is in progress.
 2. Owner: check the live site in Safari and Firefox.
 3. Owner: wake the RoofWatt demo before sending applications.
 4. Owner: consider a portrait with a neutral or removed background.
-5. Optional: add an image for the Agent Handoff card, which has an empty right side on desktop. It needs only a file in `public/images/projects/` and an `image` entry in `resume.ts`.
+5. Optional: add an image for the Coding Agent Teamwork card, which has an empty right side on desktop. It needs only a file in `public/images/projects/` and an `image` entry in `resume.ts`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

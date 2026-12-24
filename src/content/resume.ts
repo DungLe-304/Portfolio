@@ -341,16 +341,19 @@ export const resume: Resume = {
   ],
   moreProjects: [
     {
-      slug: "agent-handoff",
-      title: "Agent Handoff: Open-Source Toolkit for AI Coding Agents",
+      slug: "coding-agent-teamwork",
+      title: "Coding Agent Teamwork: Open-Source Multi-Agent Toolkit",
       context: "Creator & Maintainer",
       date: "December 2026",
-      problem: "How can different AI coding agents continue each other's work on the same project?",
+      problem: "How can different AI coding agents work together on the same project?",
       approach:
-        "Kept three AI coding agents (Claude Code, OpenAI Codex, Google Antigravity) working from the same project history by building a zero-dependency toolkit around a shared handoff log.",
-      results: ["Shipped v1.1.1 as open source (MIT License) with CI and 68 tests."],
+        "Built a zero-dependency Bash and Markdown toolkit that lets Claude Code, OpenAI Codex and Google Antigravity hand off sessions, work in parallel in separate git worktrees, and use helper agents on the same repository.",
+      results: [
+        "Shipped 10+ open-source releases (MIT License), with 120+ automated tests run by CI on Linux, macOS and Windows.",
+        "Tested all nine main-agent and helper pairings of the three tools; each followed the rules in one run on a small repo.",
+      ],
       stack: ["Bash", "Git", "GitHub Actions", "Markdown"],
-      links: [{ label: "GitHub", href: "https://github.com/DungLe-304/multi-agent-setup" }],
+      links: [{ label: "GitHub", href: "https://github.com/DungLe-304/coding-agent-teamwork" }],
     },
     {
       slug: "walmart-sales",
