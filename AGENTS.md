@@ -157,7 +157,6 @@ All work is committed on `main`. No work is in progress.
 2. Owner: check the live site in Safari and Firefox.
 3. Owner: wake the RoofWatt demo before sending applications.
 4. Owner: consider a portrait with a neutral or removed background.
-5. Optional: add an image for the Coding Agent Teamwork card, which has an empty right side on desktop. It needs only a file in `public/images/projects/` and an `image` entry in `resume.ts`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -353,7 +353,16 @@ export const resume: Resume = {
         "Tested all nine main-agent and helper pairings of the three tools; each followed the rules in one run on a small repo.",
       ],
       stack: ["Bash", "Git", "GitHub Actions", "Markdown"],
-      links: [{ label: "GitHub", href: "https://github.com/DungLe-304/coding-agent-teamwork" }],
+      links: [
+        { label: "GitHub", href: "https://github.com/DungLe-304/coding-agent-teamwork" },
+        { label: "View diagram", href: "/images/projects/coding-agent-teamwork-overview.png" },
+      ],
+      image: {
+        src: "/images/projects/coding-agent-teamwork-overview.png",
+        alt: "Overview of coding-agent-teamwork: Claude Code, OpenAI Codex and Google Antigravity hand off work through files in one git repository, work in parallel in separate worktrees, and use helper agents that report back.",
+        width: 2560,
+        height: 1936,
+      },
     },
     {
       slug: "walmart-sales",
