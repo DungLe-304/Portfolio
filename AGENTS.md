@@ -116,6 +116,8 @@ Owner decisions (2026-12-22, replacing earlier ones on the same topics):
 ## Completed
 - Site: the sepsis project is a full-width Research section that replaces Highlights. All other projects use one compact card. Skills is now "Methods & Tools" (the anchor is still `#skills`).
 - Two resumes on the site: `DungLe_Resume_HealthcareResearch.pdf` ("Research Resume", primary) and `DungLe_Resume.pdf` ("General Resume"). The navbar text stays "Resume" because the longer label wraps at 768px. The unlinked `dung-le-resume.pdf` is a copy of `DungLe_Resume.pdf` so old links work; update both together.
+- General resume PDF replaced on 2026-12-23 with the owner's version that names Coding Agent Teamwork. The research resume does not mention that project.
+- Coding Agent Teamwork (repo `coding-agent-teamwork`) was renamed on 2026-12-23 on the site and in the profile README. Its slug, and so its anchor, is `#coding-agent-teamwork`.
 - VinSmart Future bullets match the resume word for word. The owner cannot support the earlier claims about this role, so do not restore them from git history.
 - GPA updated to 3.79 on the site and the resume (owner-confirmed).
 - The former "Walmart" project is now "Supermarket Sales Analytics Dashboard", because the data is not Walmart's. It credits its source tutorial and covers the dbt, Airflow, and Docker pipeline. The repo is now `supermarket-sales-analytics`; the slug, image names, and `walmart_dashboard.html` file name are unchanged.
@@ -148,6 +150,7 @@ All work is committed on `main`. No work is in progress.
 4. **Unrendered field.** `Project.problem` in `src/content/resume.ts` is not displayed by any component.
 5. **RoofWatt demo sleeps.** `roofwatt.streamlit.app` goes to sleep without visitors and then shows a wake-up button instead of the app. It was asleep on 2026-12-22.
 6. **Link checks.** LinkedIn returns 999 to automated visitors. The owner treats that as passing.
+7. **PDF text checks.** `pdftotext` is not installed on the owner's Mac, so a scan that uses it finds nothing and looks clean. Extract the text with macOS PDFKit (Swift) instead, and confirm that the output is not empty.
 
 ## Immediate Next Steps
 1. Owner: send one or two sentences on why medicine for the site and profile README, and decide whether to show the resume's coursework on the site.
