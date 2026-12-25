@@ -69,7 +69,8 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    /* The wall shows around the floating navbar and where Safari draws past the page. Sections paint their own ground. */
+    @apply bg-wall font-sans text-ink antialiased;
   }
 
   body:has(dialog[open]) {
