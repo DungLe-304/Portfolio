@@ -1,0 +1,26 @@
+---
+date: 2026-12-25
+status: accepted
+---
+
+# The desk redesign
+
+## Context
+The owner asked for a full redesign inspired by minhbpham.com and fitted to them, after redoing the profile README around an illustrated desk. Details: [[2026-12-25-desk-design]].
+
+## Options considered
+- A. The desk: the README scene as a clickable home page, with day and night.
+- B. The blueprint: the same scene as line art on navy, dark only.
+- A by day and B by night.
+
+## Decision
+A. The desk. It replaces the look and page order of [[2026-11-24-paper-first-redesign]]. Light by default, with dark only after the visitor chooses it, still holds.
+
+## Reasoning
+The owner's pick. It was recommended because it matches the README the owner likes, is easy to read for professors and recruiters, and does not look like the reference site.
+
+## Consequences
+- Projects now come before Experience, and Leadership and Education sit under Experience.
+- The desk colors in `src/styles/globals.css` must match `public/images/desk/*.svg`.
+- When the README picture changes, rebuild the site's pictures too.
+- The ID photo is not shown until the owner sends a more natural one.

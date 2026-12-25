@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useId, useRef, useState } from "react";
-import type { MouseEvent } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { X } from "lucide-react";
 import type { ContentImage } from "@/content/resume";
 
@@ -10,9 +10,14 @@ interface ImageDialogProps {
   image: ContentImage;
   triggerLabel: string;
   title: string;
+  // A thumbnail to click in place of the text link.
+  children?: ReactNode;
+  className?: string;
 }
 
-export default function ImageDialog({ image, triggerLabel, title }: ImageDialogProps) {
+const TEXT_LINK = "inline-block py-2.5 leading-6 underline decoration-1 underline-offset-4 transition-colors hover:text-accent";
+
+export default function ImageDialog({ image, triggerLabel, title, children, className = TEXT_LINK }: ImageDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [hasOpened, setHasOpened] = useState(false);
@@ -36,20 +41,20 @@ export default function ImageDialog({ image, triggerLabel, title }: ImageDialogP
         aria-haspopup="dialog"
         aria-label={`${triggerLabel}: ${title}`}
         onClick={open}
-        className="inline-block py-2.5 leading-6 underline decoration-1 underline-offset-4 transition-colors hover:text-accent"
+        className={className}
       >
-        {triggerLabel}
+        {children ?? triggerLabel}
       </a>
 
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
         onClick={closeOnBackdrop}
-        className="m-auto max-h-[92dvh] w-[min(92vw,720px)] overflow-hidden bg-paper p-0 text-ink backdrop:bg-black/70"
+        className="m-auto max-h-[92dvh] w-[min(92vw,720px)] overflow-hidden rounded-card bg-paper p-0 text-ink backdrop:bg-black/70"
       >
         <div className="flex max-h-[92dvh] flex-col">
-          <div className="flex items-center justify-between gap-4 border-b border-ink py-1 pl-4 pr-1">
-            <h4 id={titleId} className="font-display text-lg font-normal leading-tight">
+          <div className="flex items-center justify-between gap-4 border-b border-rule py-1 pl-4 pr-1">
+            <h4 id={titleId} className="font-display text-lg font-bold leading-tight">
               {title}
             </h4>
             <button

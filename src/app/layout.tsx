@@ -1,30 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { Gabarito, Geist } from "next/font/google";
 import { resume } from "@/content/resume";
 import "@/styles/globals.css";
 
-// Single-weight Newsreader cuts keep the display font small. License: src/app/fonts/OFL.txt
-const display = localFont({
-  src: [
-    { path: "./fonts/newsreader-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/newsreader-italic.woff2", weight: "400", style: "italic" },
-  ],
+const display = Gabarito({
+  subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
-  fallback: ["Georgia", "serif"],
-  adjustFontFallback: "Times New Roman",
 });
 
 const body = Geist({
   subsets: ["latin"],
   variable: "--font-body",
-  display: "swap",
-});
-
-const mono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -55,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3ede2",
+  themeColor: "#f0e4d2",
 };
 
 export default function RootLayout({
@@ -64,7 +51,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      className={`${display.variable} ${body.variable}`}
       suppressHydrationWarning
     >
       <head>

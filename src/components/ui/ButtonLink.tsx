@@ -7,14 +7,14 @@ interface ButtonLinkProps {
 }
 
 const variants = {
-  primary: "border-ink bg-ink text-paper hover:border-accent hover:bg-accent hover:text-on-accent",
-  secondary: "border-rule bg-surface text-ink hover:border-ink",
+  primary: "border-accent bg-accent text-on-accent hover:border-ink hover:bg-ink hover:text-paper",
+  secondary: "border-ink/70 text-ink hover:border-ink hover:bg-ink hover:text-paper",
 };
 
 // Pill-shaped link. The icon says what happens: download, new tab, or email.
 export default function ButtonLink({ link, variant = "secondary" }: ButtonLinkProps) {
   const isExternal = link.href.startsWith("http");
-  const Icon = link.download ? ArrowDownToLine : link.href.startsWith("mailto:") ? Mail : isExternal ? ArrowUpRight : null;
+  const Icon = link.download ? ArrowDownToLine : link.href.startsWith("mailto:") ? Mail : ArrowUpRight;
 
   return (
     <a
@@ -22,17 +22,10 @@ export default function ButtonLink({ link, variant = "secondary" }: ButtonLinkPr
       download={link.download}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
-      className={`group inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm font-medium transition ease-out-soft hover:-translate-y-px ${variants[variant]}`}
+      className={`inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-4 font-medium xl:px-5 transition-colors [overflow-wrap:anywhere] ${variants[variant]}`}
     >
-      {link.download && Icon && <Icon size={16} aria-hidden="true" />}
+      <Icon size={17} aria-hidden="true" className="shrink-0" />
       {link.label}
-      {!link.download && Icon && (
-        <Icon
-          size={15}
-          aria-hidden="true"
-          className="text-muted transition-transform group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-current"
-        />
-      )}
     </a>
   );
 }

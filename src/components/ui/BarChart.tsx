@@ -7,7 +7,7 @@ interface BarChartProps {
 // Horizontal bars on a fixed 0-1 axis, so the bar lengths stay honest.
 export default function BarChart({ data }: BarChartProps) {
   return (
-    <figure className="mt-5 rounded-control border border-rule bg-paper p-4">
+    <figure className="mt-5 rounded-control bg-surface p-4">
       <figcaption className="mb-3 text-sm font-medium">{data.title}</figcaption>
       <div role="img" aria-label={data.summary} className="grid gap-2.5">
         {data.bars.map((bar, index) => (
@@ -20,11 +20,11 @@ export default function BarChart({ data }: BarChartProps) {
                 style={{ width: `${bar.value * 100}%` }}
               />
             </span>
-            <span className="text-right font-mono tabular-nums">{bar.value.toFixed(3)}</span>
+            <span className="text-right tabular-nums">{bar.value.toFixed(3)}</span>
           </div>
         ))}
       </div>
-      <p className="mt-3 font-mono text-xs leading-5 text-muted">{data.note}</p>
+      <p className="mt-3 text-sm text-muted">{data.note}</p>
     </figure>
   );
 }

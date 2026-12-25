@@ -1,49 +1,51 @@
 ---
-updated: 2026-12-25 01:53
+updated: 2026-12-25 03:35
 last_agent: Claude Code
-status: wrapped up
-branch: main
-commit: 23d9981
+status: in progress
+branch: claude/project-thread-ndq3nh
+commit: 24e5286
 ---
 
 # Handoff
 
-Goals: [[project-brief]]. Owner decisions: [[2026-11-24-paper-first-redesign]], [[2026-12-21-resumes-and-site-content]], [[2026-12-22-roles-projects-skills]]. Earlier work: [[before-2026-12-25]].
+Goals: [[project-brief]]. Design: [[2026-12-25-desk-design]]. Owner decisions: [[2026-12-25-desk-redesign]], [[2026-12-21-resumes-and-site-content]], [[2026-12-22-roles-projects-skills]]. Earlier work: [[before-2026-12-25]].
 
 ## Current objective
-Keep the site, the resumes, and the profile README (`DungLe-304/DungLe-304`) consistent for Summer 2027 applications: health data research first, then data analyst, data science, and data engineering internships. No feature work is in progress.
+Redesign the whole site as "The desk", the direction the owner picked from two mockups. It matches the profile README (`DungLe-304/DungLe-304`). The owner looks at a preview before anything reaches `main`.
 
 ## Done this session
-- `AGENTS.md`: removed Part 2 and added the Session protocol, and the owner-approved Recommended skills, Verify, and Code Review Rules sections. Part 1 changed only in its intro, one link, the `docs/` lines of the directory list, and a pointer to `docs/decisions/`.
-- `docs/decisions/`: a template and three notes with the owner decisions from Part 2.
-- `docs/devlog/before-2026-12-25.md`: the Completed list from Part 2, unchanged. `docs/devlog/_template.md`: new.
-- `docs/project-brief.md`, `docs/ideas.md`, and the uncommitted `docs/personal-notes.md`: new.
-- `.gitignore`: ignores the personal notes and the Obsidian workspace files.
-- `docs/devlog/2026-12-25.md`: added this session's entry.
-- `.claude/agents/git-committer.md`: the commit trailer now names Claude Opus 5.6. The Codex counterpart signs as Codex and needs no change.
+- Every section, the navbar, the footer, the theme colors, the fonts, the icon, and the Open Graph image are redesigned. New page order: Research, Projects, Experience, Leadership, Education, Skills, Honors, Contact.
+- New: the clickable desk with prepared questions, the hospital and model switch in Research, the project filter, and a data picture on each project card.
+- `src/content/resume.ts`: shorter summaries and the new intro. The VinSmart bullets are word for word as before, and no claim was added.
+- `AGENTS.md`, the project brief, and the ideas list match the new design.
 
 ## Modified / uncommitted files
 None. `docs/personal-notes.md` is ignored by git on purpose.
 
 ## Test/build status
 - Tests: there is no test runner. `npx tsc --noEmit`, `npm run lint`, and `npm run build` pass with no warnings.
-- Verified (Chromium only, local production build): the page has no sideways scroll at 375px and 1440px, all eight nav anchors exist, the theme toggle works and light is the default without a saved choice, both resume links return 200, and there are no console warnings or errors. No site code changed this session.
-- Verified by the session before this one: the Coding Agent Teamwork card at both widths and in both themes, "View diagram", and the live files against the owner's files by SHA-256.
+- Verified (Chromium only, local production build):
+  - No sideways scroll from 320px to 1920px, and no console warnings or errors at 375px and 1440px in both themes.
+  - axe-core finds no WCAG A or AA problem at 375px and 1440px in both themes, with every accordion open.
+  - All eight anchors, all project anchors, and the three resume PDFs work.
+  - Light is the default. The round light on the desk switches the theme and saves the choice.
+  - The Research switch shows 58.3/25.0, 82.0/26.5, and 88.5/47.9 for the three states tried, as in the table below it.
+  - The project filter, a desk link to a card the filter had hidden, the prepared questions, the honors pictures, and the command menu.
+  - For print, all accordions open and all project cards show after a filter was used. Without JavaScript, the first screen shows.
 - Not verified:
-  - The site in Safari and Firefox, especially the `::details-content` accordion animation in Experience. Only the owner can check this for now.
+  - The site in Safari and Firefox. Only the owner can check this for now.
   - The updated `git-committer` agent. It has not been run since its trailer changed.
   - How `docs/` looks and links as a vault in Obsidian. No agent has opened it there.
 
 ## Blockers and known issues
-- `roofwatt.streamlit.app` sleeps without visitors and then shows a wake-up button. It was asleep on 2026-12-22 and was not checked this session.
-- The blue backdrop of `public/images/avatar.jpg` clashes with the cream theme.
-- `Project.problem` in `src/content/resume.ts` is not displayed by any component.
+- No component uses these files any more. They stay until the owner agrees to delete them: `src/components/ui/SectionGlyph.tsx`, `SkillGrid.tsx`, `Reveal.tsx`, `src/app/fonts/newsreader-*.woff2`, `src/app/fonts/OFL.txt`, `public/images/avatar.jpg`, and `public/images/projects/sepsis-auroc.png`.
+- `roofwatt.streamlit.app` sleeps without visitors and then shows a wake-up button. It was not checked this session.
 - Earlier commits still contain the removed VinSmart claims and old resume PDFs. History is not to be rewritten.
 - LinkedIn returns 999 to automated link checks. The owner treats that as passing.
 - `pdftotext` is not installed on the owner's Mac, so a scan that uses it finds nothing and looks clean. Extract the text with macOS PDFKit (Swift), and confirm that the output is not empty.
 
 ## Next steps
-1. Owner: open the live site in Safari and Firefox, and expand a few Experience entries.
-2. Owner: send one or two sentences on "why medicine", and decide whether to show the resume's coursework on the site. An agent then adds the text to `src/content/resume.ts` and the profile README.
-3. Owner: wake the RoofWatt demo before sending applications.
-4. Owner, optional: provide a portrait with a neutral or removed background for `public/images/avatar.jpg`.
+1. Owner: look at the preview, also in Safari, and approve it or ask for changes.
+2. Owner: say whether to delete the unused files listed above.
+3. Owner, optional: send a natural photo, and one or two sentences on why health data. An agent then adds them.
+4. Owner: wake the RoofWatt demo before sending applications.

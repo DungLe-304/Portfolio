@@ -1,75 +1,60 @@
-import { Plus } from "lucide-react";
 import ReportSection from "@/components/ui/ReportSection";
-import Reveal from "@/components/ui/Reveal";
-import SectionGlyph from "@/components/ui/SectionGlyph";
+import RoleRow from "@/components/ui/RoleRow";
 import type { Role } from "@/content/resume";
 import { resume } from "@/content/resume";
 
-interface RoleHeaderProps {
-  role: Role;
+interface BulletsProps {
+  items: string[];
 }
 
-function RoleHeader({ role }: RoleHeaderProps) {
+function Bullets({ items }: BulletsProps) {
   return (
-    <>
-      <p className="font-mono text-sm text-muted md:hidden">{role.period}</p>
-      <h3 className="text-item-title font-medium">{role.title}</h3>
-      <p className="mt-0.5 text-sm font-medium text-muted">{role.org}</p>
-    </>
+    <ul className="mt-3 max-w-prose list-disc space-y-2.5 pl-5 leading-relaxed marker:text-accent">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
   );
 }
 
-interface RoleCardProps {
+interface RoleBodyProps {
   role: Role;
-  defaultOpen: boolean;
 }
 
-// The title, org, and first bullet are always visible. Extra bullets sit in a native <details>
-// whose short summary is the only toggle, so it works with the keyboard and without JavaScript,
-// and screen readers keep the role heading. Single-bullet roles have no toggle.
-function RoleCard({ role, defaultOpen }: RoleCardProps) {
-  const [first, ...rest] = role.bullets;
+function RoleBody({ role: { bullets, summary, stats } }: RoleBodyProps) {
+  if (!stats) {
+    return bullets.length > 1 ? <Bullets items={bullets} /> : <p className="mt-3 max-w-prose leading-relaxed">{bullets[0]}</p>;
+  }
 
   return (
-    <div className="rounded-card border border-rule bg-surface p-5 transition-colors duration-slow hover:border-accent/60">
-      <RoleHeader role={role} />
-      <p className="mt-3 max-w-prose text-base leading-relaxed">{first}</p>
-      {rest.length > 0 && (
-        <details open={defaultOpen} className="group mt-3">
-          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-paper py-1 pl-2.5 pr-2 font-mono text-label text-muted transition-colors duration-fast group-hover:border-accent group-hover:text-accent">
-              <span className="group-open:hidden">
-                {rest.length} more {rest.length === 1 ? "detail" : "details"}
-              </span>
-              <span className="hidden group-open:inline">Fewer details</span>
-              <Plus size={14} aria-hidden="true" className="transition-transform duration-slow group-open:rotate-45" />
-            </span>
-          </summary>
-          <ul className="mt-2 max-w-prose list-disc space-y-3 pl-5 text-base leading-relaxed marker:text-accent">
-            {rest.map((bullet) => (
-              <li key={bullet}>{bullet}</li>
-            ))}
-          </ul>
-        </details>
-      )}
-    </div>
+    <>
+      {summary && <p className="mt-3 max-w-prose text-lg leading-relaxed">{summary}</p>}
+      <dl className="mt-5 grid gap-x-10 gap-y-5 sm:grid-cols-3">
+        {stats.map(({ value, label }) => (
+          <div key={label} className="flex flex-col-reverse justify-end">
+            <dt className="mt-1 max-w-56 leading-snug text-muted">{label}</dt>
+            <dd className="font-display text-card-title font-bold tabular-nums">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <details className="mt-3">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-accent underline underline-offset-4">
+          Read all {bullets.length} results
+        </summary>
+        <Bullets items={bullets} />
+      </details>
+    </>
   );
 }
 
 export default function Experience() {
   return (
-    <ReportSection index="02" id="experience" label="Experience" glyph={<SectionGlyph name="timeline" />}>
+    <ReportSection id="experience" title="Experience" ground="wall">
       <ol>
-        {resume.experience.map((role, index) => (
-          <li key={`${role.title}-${role.org}`} className="md:grid md:grid-cols-[14rem_minmax(0,1fr)] md:gap-x-8">
-            <div className="relative hidden border-r border-rule pt-6 md:block">
-              <p className="font-mono text-sm text-muted">{role.period}</p>
-              <span aria-hidden="true" className="absolute -right-1.5 top-7 h-3 w-3 rounded-full border-2 border-paper bg-accent" />
-            </div>
-            <Reveal delay={index * 0.05} className={index < resume.experience.length - 1 ? "pb-3" : ""}>
-              <RoleCard role={role} defaultOpen={index === 0} />
-            </Reveal>
-          </li>
+        {resume.experience.map((role) => (
+          <RoleRow key={`${role.title}-${role.org}`} period={role.period} title={role.title} org={role.org}>
+            <RoleBody role={role} />
+          </RoleRow>
         ))}
       </ol>
     </ReportSection>

@@ -114,11 +114,11 @@ export default function CommandMenu({ sections, links }: CommandMenuProps) {
         type="button"
         onClick={open}
         aria-haspopup="dialog"
-        className="relative inline-flex h-9 items-center gap-2 rounded-control border border-rule bg-surface px-2.5 text-sm text-muted transition-colors duration-fast after:absolute after:-inset-1 hover:border-accent hover:text-ink"
+        className="relative inline-flex h-9 items-center gap-2 rounded-control border border-ink/25 px-2.5 text-sm font-medium transition-colors duration-fast after:absolute after:-inset-1 hover:border-ink"
       >
         <Search size={15} aria-hidden="true" />
         <span className="sr-only lg:not-sr-only">Jump to…</span>
-        <kbd aria-hidden="true" className="hidden rounded-tag border border-rule px-1 font-mono text-xs sm:inline">{isMac ? "⌘K" : "Ctrl K"}</kbd>
+        <kbd aria-hidden="true" className="hidden whitespace-nowrap rounded-tag border border-ink/25 px-1 font-mono text-xs lg:inline">{isMac ? "⌘K" : "Ctrl K"}</kbd>
       </button>
 
       <dialog
@@ -127,7 +127,7 @@ export default function CommandMenu({ sections, links }: CommandMenuProps) {
         onClick={(event) => {
           if (event.target === dialogRef.current) close();
         }}
-        className="mx-auto mt-24 w-11/12 max-w-lg overflow-hidden rounded-card border border-rule bg-surface p-0 text-ink shadow-lift backdrop:bg-ink/30 backdrop:backdrop-blur-sm open:animate-fade-in"
+        className="mx-auto mt-24 w-11/12 max-w-lg overflow-hidden rounded-card border border-rule bg-paper p-0 text-ink shadow-lift backdrop:bg-ink/30 backdrop:backdrop-blur-sm open:animate-fade-in"
       >
         <div className="flex items-center gap-2.5 border-b border-rule px-4 transition-colors duration-fast focus-within:border-accent">
           <Search size={16} aria-hidden="true" className="shrink-0 text-muted" />
@@ -155,7 +155,7 @@ export default function CommandMenu({ sections, links }: CommandMenuProps) {
         <div id={`${baseId}-list`} role="listbox" aria-label="Results" className="max-h-96 overflow-y-auto p-2">
           {groups.map(({ group, items }) => (
             <div key={group} role="group" aria-labelledby={`${baseId}-${group}`}>
-              <p id={`${baseId}-${group}`} className="px-2.5 pb-1 pt-2 font-mono text-label uppercase text-muted">
+              <p id={`${baseId}-${group}`} className="px-2.5 pb-1 pt-2 text-sm text-muted">
                 {group}
               </p>
               {items.map(({ command, index }) => {

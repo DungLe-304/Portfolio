@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="128" viewBox="876 356 276 128">
+<style>
+.blink{animation:blink 5s infinite}
+.note{animation:pass 9s ease-in-out infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes pass{0%,18%{transform:translate(-184px,0)}26%{transform:translate(-138px,-26px)}34%,52%{transform:translate(-92px,0)}60%{transform:translate(-46px,-26px)}68%,92%{transform:translate(0,0);opacity:1}96%{transform:translate(0,0);opacity:0}97%{transform:translate(-184px,0);opacity:0}100%{transform:translate(-184px,0);opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g transform="translate(922 474) scale(1.14)">
+<ellipse cx="0" cy="1" rx="30" ry="5" fill="#000000" opacity="0.10"/>
+<rect x="-15.0" y="-7.0" width="11.0" height="8.0" rx="3" fill="#6A625B" />
+<rect x="4.0" y="-7.0" width="11.0" height="8.0" rx="3" fill="#6A625B" />
+<rect x="-21.0" y="-38.0" width="42.0" height="33.0" rx="9" fill="#B3261E" />
+<rect x="-29.0" y="-33.0" width="9.0" height="19.0" rx="4.5" fill="#E3B04B" />
+<rect x="20.0" y="-33.0" width="9.0" height="19.0" rx="4.5" fill="#E3B04B" />
+<rect x="-26.0" y="-76.0" width="52.0" height="36.0" rx="12" fill="#B3261E" />
+<rect x="-20.0" y="-70.0" width="40.0" height="24.0" rx="8" fill="#1E2A33" />
+<rect x="-23.0" y="-73.0" width="46.0" height="30.0" rx="10" fill="#E3B04B" />
+<rect x="-18.0" y="-68.0" width="36.0" height="20.0" rx="7" fill="#1E2A33" />
+<g class="blink" style="animation-delay:-0.0s;transform-origin:0px -58px">
+<rect x="-11.0" y="-63.0" width="6.0" height="10.0" rx="3" fill="#D8FBFF" />
+<rect x="5.0" y="-63.0" width="6.0" height="10.0" rx="3" fill="#D8FBFF" />
+</g>
+<circle cx="0.0" cy="-23.0" r="8" fill="#FFFFFF" opacity="0.35"/>
+<circle cx="0.0" cy="-23.0" r="5.2" fill="#D8FBFF" />
+</g>
+<g transform="translate(1014 474) scale(1.14)">
+<ellipse cx="0" cy="1" rx="30" ry="5" fill="#000000" opacity="0.10"/>
+<rect x="-15.0" y="-7.0" width="11.0" height="8.0" rx="3" fill="#6A625B" />
+<rect x="4.0" y="-7.0" width="11.0" height="8.0" rx="3" fill="#6A625B" />
+<rect x="-21.0" y="-38.0" width="42.0" height="33.0" rx="9" fill="#8FA3A8" />
+<rect x="-29.0" y="-33.0" width="9.0" height="19.0" rx="4.5" fill="#8FA3A8" />
+<rect x="20.0" y="-33.0" width="9.0" height="19.0" rx="4.5" fill="#8FA3A8" />
+<rect x="-26.0" y="-76.0" width="52.0" height="36.0" rx="12" fill="#8FA3A8" />
+<rect x="-20.0" y="-70.0" width="40.0" height="24.0" rx="8" fill="#1E2A33" />
+<g class="blink" style="animation-delay:-1.3s;transform-origin:0px -58px">
+<rect x="-11.0" y="-63.0" width="6.0" height="10.0" rx="3" fill="#6FC3B2" />
+<rect x="5.0" y="-63.0" width="6.0" height="10.0" rx="3" fill="#6FC3B2" />
+</g>
+<rect x="-8.0" y="-28.0" width="16.0" height="4.0" rx="2" fill="#FFFFFF" opacity="0.55"/>
+<rect x="-14.0" y="-84.0" width="28.0" height="9.0" rx="4" fill="#6A625B" />
+</g>
+<g transform="translate(1106 474) scale(1.14)">
+<ellipse cx="0" cy="1" rx="30" ry="5" fill="#000000" opacity="0.10"/>
+<rect x="-15.0" y="-7.0" width="11.0" height="8.0" rx="3" fill="#6A625B" />
+<rect x="4.0" y="-7.0" width="11.0" height="8.0" rx="3" fill="#6A625B" />
+<rect x="-21.0" y="-38.0" width="42.0" height="33.0" rx="9" fill="#7F9FD1" />
+<rect x="-29.0" y="-33.0" width="9.0" height="19.0" rx="4.5" fill="#7F9FD1" />
+<rect x="20.0" y="-33.0" width="9.0" height="19.0" rx="4.5" fill="#7F9FD1" />
+<rect x="-26.0" y="-76.0" width="52.0" height="36.0" rx="12" fill="#7F9FD1" />
+<rect x="-20.0" y="-70.0" width="40.0" height="24.0" rx="8" fill="#1E2A33" />
+<g class="blink" style="animation-delay:-2.6s;transform-origin:0px -58px">
+<rect x="-11.0" y="-63.0" width="6.0" height="10.0" rx="3" fill="#6FC3B2" />
+<rect x="5.0" y="-63.0" width="6.0" height="10.0" rx="3" fill="#6FC3B2" />
+</g>
+<rect x="-8.0" y="-28.0" width="16.0" height="4.0" rx="2" fill="#FFFFFF" opacity="0.55"/>
+<rect x="-15.0" y="-87.0" width="3.0" height="12.0" rx="0" fill="#6A625B" />
+<rect x="12.0" y="-87.0" width="3.0" height="12.0" rx="0" fill="#6A625B" />
+<circle cx="-13.5" cy="-88.0" r="4" fill="#6FC3B2" />
+<circle cx="13.5" cy="-88.0" r="4" fill="#6FC3B2" />
+</g>
+<g class="note"><g transform="rotate(-5 1106 446)"><rect x="1091.0" y="428.0" width="30.0" height="27.0" rx="2" fill="#FFE08A" /><rect x="1096.0" y="434.0" width="20.0" height="2.6" rx="1" fill="#A67B2D" /><rect x="1096.0" y="440.0" width="20.0" height="2.6" rx="1" fill="#A67B2D" /><rect x="1096.0" y="446.0" width="12.0" height="2.6" rx="1" fill="#A67B2D" /></g></g>
+</svg>

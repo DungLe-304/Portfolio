@@ -9,6 +9,9 @@ export interface Role {
   org: string;
   period: string;
   bullets: string[];
+  // Shown first when present; the bullets then sit behind a toggle.
+  summary?: string;
+  stats?: { value: string; label: string }[];
 }
 
 export interface ContentImage {
@@ -30,12 +33,17 @@ export interface BarChartData {
   note: string;
 }
 
+export type ProjectType = "AI agents" | "Data engineering" | "Statistics";
+
 export interface Project {
   slug: string;
   title: string;
+  type: ProjectType;
   context?: string;
   date: string;
   problem: string;
+  // Drawn data picture for the card, one file per theme.
+  cover: { light: string; dark: string; alt: string };
   approach: string;
   results: string[];
   stack: string[];
@@ -62,12 +70,13 @@ export interface IntervalChartData {
   note: string;
 }
 
-export interface BeforeAfterTable {
-  title: string;
-  columns: [string, string];
-  rows: { label: string; cells: { before: string; after: string; highlight?: boolean }[] }[];
+// Patient-level outcomes in percent. Each pair holds one value per model, in the order of `models`.
+export interface Outcomes {
+  models: [string, string];
+  caughtLabel: string;
+  alertedLabel: string;
+  hospitals: { name: string; caught: [number, number]; alerted: [number, number]; takeaway: string }[];
   note: string;
-  takeaway: string;
 }
 
 export interface ResearchProject {
@@ -78,7 +87,7 @@ export interface ResearchProject {
   question: string;
   data: string;
   chart: IntervalChartData;
-  impact: BeforeAfterTable;
+  outcomes: Outcomes;
   findings: string[];
   approach: string[];
   limits: string[];
@@ -105,10 +114,8 @@ export interface Honor {
 export interface Resume {
   name: string;
   alias: string;
-  headline: string[];
-  availability: string;
+  tagline: string;
   intro: string;
-  targetRoles: string[];
   location: string;
   summary: string;
   nav: ContentLink[];
@@ -118,14 +125,12 @@ export interface Resume {
   research: ResearchProject;
   experience: Role[];
   projects: Project[];
-  moreProjects: Project[];
   skills: SkillGroup[];
   leadership: Role[];
   honors: Honor[];
   education: { school: string; degree: string; gpa: string; period: string; location: string };
-  contactHeading: string;
+  contactNote: string;
   contact: ContentLink[];
-  portrait: ContentImage;
   siteUrl: string;
 }
 
@@ -144,30 +149,28 @@ const generalResumeLink: ContentLink = {
 export const resume: Resume = {
   name: "Dung C. Le",
   alias: "Tony Le",
-  headline: ["Statistics and machine learning", "for health data"],
-  availability: "Seeking Summer 2027 research",
+  tagline: "It works on my data. Let me check it on yours.",
   intro:
-    "I'm a Data Science student at Truman State University and a former data analyst intern at VinSmart Future (Vingroup). My latest project asks whether a sepsis early-warning model still works at a new hospital.",
-  targetRoles: ["Data analyst, data science and data engineering internships"],
+    "I'm a Data Science junior at Truman State University and a former data analyst intern at Vingroup. I test whether health data models still hold up at a new hospital. For Summer 2027, I'm looking for a research position or a data internship.",
   location: "Kirksville, MO · Open to relocation",
   summary:
     "Data Science student at Truman State University seeking a Summer 2027 research position in statistics and machine learning for health data.",
   nav: [
     { label: "Research", href: "#research" },
-    { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
-    { label: "Methods", href: "#skills" },
+    { label: "Experience", href: "#experience" },
+    { label: "Skills", href: "#skills" },
     { label: "Contact", href: "#contact" },
   ],
   // Every section anchor, in page order, for the command menu.
   sections: [
     { label: "Research", href: "#research" },
-    { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
-    { label: "Methods & Tools", href: "#skills" },
+    { label: "Experience", href: "#experience" },
     { label: "Leadership", href: "#leadership" },
-    { label: "Honors & Certifications", href: "#honors" },
     { label: "Education", href: "#education" },
+    { label: "Skills", href: "#skills" },
+    { label: "Honors & Certifications", href: "#honors" },
     { label: "Contact", href: "#contact" },
   ],
   resumeLink: healthcareResumeLink,
@@ -222,27 +225,25 @@ export const resume: Resume = {
       ],
       note: "0.5 is chance and 1.0 is perfect. The axis starts at 0.70. Lines show 95% confidence intervals.",
     },
-    impact: {
-      title: "What changes for patients",
-      columns: ["Hospital A", "Hospital B"],
-      rows: [
+    outcomes: {
+      models: ["Trained at the other hospital", "Trained on both hospitals"],
+      caughtLabel: "of patients with sepsis are caught",
+      alertedLabel: "of patients without sepsis get a false alert",
+      hospitals: [
         {
-          label: "Septic patients caught",
-          cells: [
-            { before: "89.1%", after: "88.5%" },
-            { before: "58.3%", after: "82.0%", highlight: true },
-          ],
+          name: "Hospital B",
+          caught: [58.3, 82.0],
+          alerted: [25.0, 26.5],
+          takeaway: "At Hospital B, training on both hospitals catches more septic patients.",
         },
         {
-          label: "Non-septic patients alerted",
-          cells: [
-            { before: "71.4%", after: "47.9%", highlight: true },
-            { before: "25.0%", after: "26.5%" },
-          ],
+          name: "Hospital A",
+          caught: [89.1, 88.5],
+          alerted: [71.4, 47.9],
+          takeaway: "At Hospital A, training on both hospitals raises far fewer false alerts.",
         },
       ],
-      note: "Imported model → combined model",
-      takeaway: "Hospital B gains by catching more septic patients. Hospital A gains by raising far fewer false alerts.",
+      note: "Each dot is one patient in 100, rounded.",
     },
     findings: [
       "A model from the other hospital scored 0.08–0.10 lower in AUROC than one trained locally.",
@@ -279,6 +280,12 @@ export const resume: Resume = {
       title: "Data Analyst Intern, AI/Callbot Team",
       org: "VinSmart Future (Vingroup)",
       period: "May 2026 – August 2026",
+      summary: "I measured how well speech-to-text models understood real calls, and why they failed.",
+      stats: [
+        { value: "46", label: "calls transcribed by hand to trace wrong-language transcripts" },
+        { value: "0.32 vs. 0.65", label: "word error rate, Gipformer against Gemini, on 35 clean calls" },
+        { value: "4,583", label: "word errors sorted by type across 54 calls" },
+      ],
       bullets: [
         "Traced Gemini's wrong-language transcripts mainly to running mode (100% of calls online vs. 52% offline) by transcribing 46 calls by hand and labeling each for noise.",
         "Found that Gipformer's word error rate was about half of Gemini's (0.32 vs. 0.65) by scoring both on 35 clean calls.",
@@ -317,14 +324,19 @@ export const resume: Resume = {
     {
       slug: "roofwatt",
       title: "RoofWatt: AI Solar Lead Finder",
+      type: "AI agents",
+      cover: {
+        light: "/images/projects/roofwatt-card-light.svg",
+        dark: "/images/projects/roofwatt-card-dark.svg",
+        alt: "185 Houston office buildings screened, 171 ranked by solar payback, 10 best shown.",
+      },
       context: "HackPrinceton",
       date: "November 2026",
-      problem: "Which Houston office rooftops make the strongest solar leads, ranked by payback?",
+      problem: "Which Houston office roofs would pay back solar fastest?",
       approach:
         "Co-built an AI agent (LangChain deepagents, Gemini) that screens office buildings using CoStar property data and Vexcel aerial imagery, ranks rooftops by solar payback, and drafts proposals to building owners. Built the team's data layer, roof-area and financial models (NREL PVWatts energy output, savings, payback, CO₂ avoided), and a Streamlit/pydeck map.",
       results: [
-        "Analyzed 185 buildings.",
-        "The top 10 represent ~7.3 MW of solar, ~$886K in estimated annual savings, and ~3,400 t of CO₂ avoided per year.",
+        "Analyzed 185 buildings. The top 10 represent ~7.3 MW of solar, ~$886K in estimated annual savings, and ~3,400 t of CO₂ avoided per year.",
       ],
       stack: ["LangChain deepagents", "Gemini", "NREL PVWatts", "Streamlit", "pydeck"],
       links: [
@@ -338,14 +350,18 @@ export const resume: Resume = {
         height: 1003,
       },
     },
-  ],
-  moreProjects: [
     {
       slug: "coding-agent-teamwork",
       title: "Coding Agent Teamwork: Open-Source Multi-Agent Toolkit",
+      type: "AI agents",
+      cover: {
+        light: "/images/projects/agents-card-light.svg",
+        dark: "/images/projects/agents-card-dark.svg",
+        alt: "Claude Code, OpenAI Codex and Antigravity connected to one Git repo that holds rules, handoff notes and reviews.",
+      },
       context: "Creator & Maintainer",
       date: "December 2026",
-      problem: "How can different AI coding agents work together on the same project?",
+      problem: "How can AI coding agents from different companies work on the same project?",
       approach:
         "Built a zero-dependency Bash and Markdown toolkit that lets Claude Code, OpenAI Codex and Google Antigravity hand off sessions, work in parallel in separate git worktrees, use helper agents, and review each other's changes in one repository. Each handoff lists what was verified and what still needs a check.",
       results: [
@@ -367,8 +383,14 @@ export const resume: Resume = {
     {
       slug: "walmart-sales",
       title: "Supermarket Sales Analytics Dashboard",
+      type: "Data engineering",
+      cover: {
+        light: "/images/projects/supermarket-card-light.svg",
+        dark: "/images/projects/supermarket-card-dark.svg",
+        alt: "Bar chart of revenue by hour of day for 1,000 sales. The 7 pm hour is highest at $39.7K.",
+      },
       date: "March 2026",
-      problem: "Which branches, product lines, and times of day drive a supermarket chain's sales?",
+      problem: "Which branches, products and hours bring a supermarket chain its sales?",
       approach:
         "Extended a public SQL tutorial on 1,000 transactions from a 3-branch supermarket chain into a Dockerized pipeline: Airflow loads the data into PostgreSQL, dbt models and tests it (22 tests), and the results feed an interactive dashboard with 5 KPI cards and 7 Chart.js visualizations.",
       results: [
@@ -390,8 +412,14 @@ export const resume: Resume = {
     {
       slug: "sat-graduation",
       title: "SAT & Graduation Rate Analysis",
+      type: "Statistics",
+      cover: {
+        light: "/images/projects/sat-card-light.svg",
+        dark: "/images/projects/sat-card-dark.svg",
+        alt: "Scatter plot of graduation rate against SAT score for 47 colleges, with one fitted line for private and a lower one for public colleges.",
+      },
       date: "December 2025",
-      problem: "Does the link between SAT scores and graduation rates differ between public and private colleges?",
+      problem: "Do public and private colleges with the same SAT scores graduate the same share of students?",
       approach:
         "Engineered an end-to-end Python analytics pipeline (pandas, SciPy, Statsmodels) on 47 U.S. colleges: data cleaning, SQL seed script, 7 analytical queries, regression diagnostics, Plotly charts, and a predict_grad_rate() function. Compared 20 public and 27 private institutions using Pearson correlation, OLS regression, and ANCOVA-style interaction modeling.",
       results: [
@@ -421,7 +449,7 @@ export const resume: Resume = {
   ],
   skills: [
     {
-      name: "Evaluation",
+      name: "Model evaluation",
       items: [
         "External validation",
         "Calibration",
@@ -431,14 +459,14 @@ export const resume: Resume = {
         "Model diagnostics",
       ],
     },
-    { name: "Statistics & Modeling", items: ["EDA", "Hypothesis testing", "OLS", "Logistic regression", "Classification"] },
+    { name: "Statistics & modeling", items: ["EDA", "Hypothesis testing", "OLS", "Logistic regression", "Classification"] },
     {
-      name: "Data & ML Libraries",
+      name: "Data & ML libraries",
       items: ["pandas", "NumPy", "scikit-learn", "LightGBM", "SHAP", "SciPy", "Statsmodels"],
     },
-    { name: "Data Engineering", items: ["ETL", "Airflow", "dbt", "Docker", "CI/CD"] },
+    { name: "Data engineering", items: ["ETL", "Airflow", "dbt", "Docker", "CI/CD"] },
     {
-      name: "Languages & Tools",
+      name: "Languages & tools",
       items: [
         "Python", "R", "SQL", "Java", "JavaScript", "HTML", "CSS",
         "Jupyter", "Git", "GitHub", "Tableau", "Power BI", "Excel", "REST APIs",
@@ -528,17 +556,11 @@ export const resume: Resume = {
     period: "Expected May 2028",
     location: "Kirksville, MO",
   },
-  contactHeading: "Let's connect.",
+  contactNote: "For Summer 2027, I'm looking for a health data research position, or a data analyst, data science or data engineering internship.",
   contact: [
     { label: "Email", href: "mailto:lechidung204@gmail.com" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/dung-le430" },
     { label: "GitHub", href: "https://github.com/DungLe-304" },
   ],
-  portrait: {
-    src: "/images/avatar.jpg",
-    alt: "Portrait of Dung C. Le",
-    width: 1113,
-    height: 1711,
-  },
   siteUrl: "https://dungleportfolio.vercel.app",
 };

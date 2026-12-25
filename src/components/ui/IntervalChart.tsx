@@ -6,7 +6,7 @@ interface IntervalChartProps {
 
 // The two series differ by color and by shape (ring vs. solid dot), so color is never the only cue.
 const SERIES_STYLES = [
-  { line: "bg-muted", dot: "border-muted bg-surface" },
+  { line: "bg-muted", dot: "border-muted bg-paper" },
   { line: "bg-accent", dot: "border-accent bg-accent" },
 ];
 
@@ -16,7 +16,7 @@ export default function IntervalChart({ data }: IntervalChartProps) {
 
   return (
     <figure>
-      <figcaption className="text-base font-medium">{data.title}</figcaption>
+      <figcaption className="font-display text-item-title font-bold">{data.title}</figcaption>
       <div role="img" aria-label={data.summary} className="mt-3">
         <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
           {data.series.map((name, index) => (
@@ -50,7 +50,7 @@ export default function IntervalChart({ data }: IntervalChartProps) {
                         style={{ left: `${position(estimate.value)}%` }}
                       />
                     </span>
-                    <span className="text-right font-mono text-sm tabular-nums">{estimate.value.toFixed(3)}</span>
+                    <span className="text-right text-sm tabular-nums">{estimate.value.toFixed(3)}</span>
                   </div>
                 ))}
               </div>
@@ -59,7 +59,7 @@ export default function IntervalChart({ data }: IntervalChartProps) {
 
           <div className="grid gap-x-5 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
             <div className="grid grid-cols-[minmax(0,1fr)_3rem] gap-3 sm:col-start-2">
-              <span className="relative block h-4 font-mono text-xs text-muted">
+              <span className="relative block h-4 text-xs text-muted">
                 {data.ticks.map((tick) => (
                   <span key={tick} className="absolute -translate-x-1/2" style={{ left: `${position(tick)}%` }}>
                     {tick.toFixed(2)}
