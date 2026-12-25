@@ -20,6 +20,6 @@ A static single-page portfolio, with two resume downloads. The headline, availab
 
 ## Related
 - Positioning: [[2026-12-18-health-research-positioning-design]]
-- Visual design: [[2026-11-24-blend-design]]
-- Decisions: [[2026-11-24-paper-first-redesign]], [[2026-12-21-resumes-and-site-content]], [[2026-12-22-roles-projects-skills]]
+- Visual design: [[2026-12-25-desk-design]]
+- Decisions: [[2026-12-25-desk-redesign]], [[2026-12-21-resumes-and-site-content]], [[2026-12-22-roles-projects-skills]]
 - Current state: [[handoff]]. Backlog: [[ideas]]

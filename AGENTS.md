@@ -10,7 +10,7 @@ Goals and scope: `docs/project-brief.md`.
 ## Tech Stack
 - Next.js 16.4.6 (App Router), React 19, TypeScript 5.9 (`strict`)
 - Tailwind CSS 3.4, PostCSS, Autoprefixer
-- Lucide React 1.x, `next/font` (self-hosted Newsreader, Geist, Geist Mono)
+- Lucide React 1.x, `next/font` (self-hosted Gabarito for display, Geist for text)
 - ESLint 9 flat config with `eslint-config-next`
 - npm with `package-lock.json`; Next.js 16 needs Node 20.9+, and the version is not pinned
 
@@ -18,14 +18,17 @@ Goals and scope: `docs/project-brief.md`.
 ```text
 src/app/                 Root layout, metadata, page, sitemap, robots, icon, Open Graph image, fonts/
 src/components/layout/   Navbar, Footer
-src/components/sections/ Hero, Research, Experience, Projects, Skills, Leadership, Honors, Education, Contact
-src/components/ui/       ReportSection, Reveal, ButtonLink, TextLink, SectionGlyph,
-                         SkillGrid, CommandMenu, BarChart, IntervalChart, ProjectMeta,
-                         ImageDialog, ThemeToggle, Mark, PrintExpand
+src/components/sections/ Hero, Research, Projects, Experience, Leadership, Education, Skills, Honors, Contact
+src/components/ui/       Desk, OutcomeExplorer, ProjectFilter, RoleRow, ThemedImage,
+                         ReportSection, ButtonLink, TextLink, CommandMenu, BarChart,
+                         IntervalChart, ProjectMeta, ImageDialog, ThemeToggle, Mark,
+                         PrintExpand
 src/content/resume.ts    All typed site content
-src/styles/globals.css   Tailwind entry, theme variables, reveal and print styles
+src/content/desk.ts      Desk objects, their links, and the prepared questions
+src/lib/theme.ts         Reads and switches the theme
+src/styles/globals.css   Tailwind entry, theme variables, print styles
 src/types/               Ambient type declarations
-public/images/           avatar.jpg, projects/, awards/, certifications/, logos/
+public/images/           desk/, projects/, awards/, certifications/
 public/documents/        Resume, certificates, pitch deck
 docs/                    Obsidian vault: brief, handoff, devlog/, decisions/, ideas
 docs/superpowers/        Design specs, plan, and mockups
@@ -49,21 +52,22 @@ There is no test runner. A change is verified when:
 - For UI changes, the affected section is checked at 375px and 1440px in light and dark mode, with no console errors.
 
 ## Coding Conventions
-- **Content:** every fact comes from the owner's resume or an owner-confirmed item. Keep content in `src/content/resume.ts`, not in components. Read `docs/decisions/` before changing a fact, project, skill, or document.
+- **Content:** every fact comes from the owner's resume or an owner-confirmed item. Keep content in `src/content/`, not in components. Read `docs/decisions/` before changing a fact, project, skill, or document.
 - **Components:** use TypeScript with explicit prop interfaces. Default to Server Components; add `"use client"` only when required.
-- **Sections:** wrap non-hero sections in `ui/ReportSection` (`variant="page"` for full sections, `"cell"` for the closing bento band). Use `ui/Reveal` for scroll motion. Content must stay visible without JavaScript and in print: accordions use native `<details>` that open for print.
+- **Sections:** wrap non-hero sections in `ui/ReportSection` (`ground` is `paper`, `wall`, or `screen`; `variant="sub"` for a smaller section that continues the one above). Content must stay visible without JavaScript and in print: filters hide only after a click, and accordions use native `<details>` that open for print.
 - **Navigation:** anchors are `#research`, `#experience`, `#projects`, `#skills`, `#leadership`, `#honors`, `#education`, `#contact`. Nav links live in `resume.nav`.
 - **Styling:** prefer Tailwind utilities over `@apply`. Use theme tokens only:
-  - colors: `paper`, `surface`, `ink`, `muted`, `rule`, `accent`, `accent-soft`, `on-accent`, `chart`, `live`
+  - colors: `paper`, `surface`, `ink`, `muted`, `rule`, `accent`, `accent-soft`, `on-accent`, `chart`, `wall`, `band`, `wood`, `book`
   - type: `hero`, `title`, `card-title`, `item-title`, `stat`, `label`
   - space: `cell`, `section`, `section-sm`
+  - size: `page`, `prose`, `scene`, `cover`
   - radius: `tag`, `control`, `card`
   - shadow: `lift`, `frame`
-  - motion: `duration-fast`, `duration-slow`, `ease-out-soft`, `animate-fade-in`
+  - motion: `duration-fast`, `duration-slow`, `ease-out-soft`, `animate-fade-in`, `animate-beacon`
 
   Every text pair must stay at WCAG AA or better.
-- **Theme:** "Paper-first" design (spec: `docs/superpowers/specs/2026-11-24-blend-design.md`): warm cream with a charcoal-brown dark mode, applied through the `dark` class on `<html>`. Light is the default for everyone, and dark applies only after the visitor toggles it, with the choice saved.
-- **Images:** use `next/image`, with assets under `public/`.
+- **Theme:** "The desk" (spec: `docs/superpowers/specs/2026-12-25-desk-design.md`): an illustrated desk by day, and by night in dark mode, applied through the `dark` class on `<html>`. Light is the default for everyone, and dark applies only after the visitor toggles it, with the choice saved.
+- **Images:** use `next/image`, with assets under `public/`. `wall`, `band`, `wood`, `wood-top`, and `wood-edge` must equal the colors in `public/images/desk/*.svg`.
 - **Imports:** `@/*` resolves to `src/*`.
 - **Language:** all text, comments, and documentation are in English.
 - **Git:** use imperative commit subjects of at most 72 characters. Never force-push or rewrite history.

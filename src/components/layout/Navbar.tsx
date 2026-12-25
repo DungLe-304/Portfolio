@@ -31,10 +31,10 @@ export default function Navbar({ name, links, resumeLink, sections, actions }: N
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-wall">
       <nav aria-label="Primary">
-        <div className="mx-auto flex h-14 w-full max-w-page items-center justify-between gap-5 px-5 text-sm sm:px-8">
-          <a href="#top" className="group inline-flex min-h-11 items-center gap-2.5 font-semibold">
+        <div className="mx-auto flex h-16 w-full max-w-page items-center justify-between gap-5 px-5 sm:px-8">
+          <a href="#top" className="group inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap font-display text-xl font-bold">
             <Mark className="transition-transform duration-slow group-hover:-rotate-6" />
             {name}
           </a>
@@ -42,7 +42,7 @@ export default function Navbar({ name, links, resumeLink, sections, actions }: N
           <ul className="hidden items-center gap-6 md:flex lg:gap-7">
             {links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="inline-flex min-h-11 items-center text-muted transition-colors duration-fast hover:text-ink">
+                <a href={link.href} className="inline-flex min-h-11 items-center font-medium transition-colors duration-fast hover:text-accent">
                   <span className="link-grow">{link.label}</span>
                 </a>
               </li>
@@ -76,14 +76,14 @@ export default function Navbar({ name, links, resumeLink, sections, actions }: N
         <ul
           id="mobile-menu"
           hidden={!menuOpen}
-          className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-rule px-5 py-2 sm:px-8 md:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink/15 px-5 py-2 sm:px-8 md:hidden"
         >
           {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-12 items-center border-b border-rule font-display text-2xl last:border-b-0"
+                className="flex min-h-12 items-center border-b border-ink/15 font-display text-2xl font-bold last:border-b-0"
               >
                 {link.label}
               </a>
@@ -94,7 +94,7 @@ export default function Navbar({ name, links, resumeLink, sections, actions }: N
               href={resumeLink.href}
               download={resumeLink.download}
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-12 items-center font-display text-2xl text-accent"
+              className="flex min-h-12 items-center font-display text-2xl font-bold text-accent"
             >
               {resumeLink.label}
             </a>

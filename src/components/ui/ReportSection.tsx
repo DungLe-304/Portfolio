@@ -1,60 +1,37 @@
 import type { ReactNode } from "react";
 
+const GROUNDS = {
+  paper: "bg-paper",
+  wall: "bg-wall",
+  screen: "screen bg-paper",
+};
+
 interface ReportSectionProps {
   id: string;
-  index: string;
-  label: string;
-  aside?: string;
-  title?: string;
-  glyph?: ReactNode;
-  variant?: "page" | "cell";
-  tone?: "surface" | "accent";
-  className?: string;
+  title: string;
+  lead?: string;
+  ground?: keyof typeof GROUNDS;
+  // "sub" is a smaller section that continues the one above it.
+  variant?: "page" | "sub";
   children: ReactNode;
 }
 
-// Section shell: a mono index kicker, a serif heading, and an optional line glyph on the right.
-// "page" is a full-width section; "cell" is a compact card that sits in a shared grid.
-export default function ReportSection({
-  id,
-  index,
-  label,
-  aside,
-  title,
-  glyph,
-  variant = "page",
-  tone = "surface",
-  className = "",
-  children,
-}: ReportSectionProps) {
+// Full-width section: a colored ground, a heading, and an optional lead beside it.
+export default function ReportSection({ id, title, lead, ground = "paper", variant = "page", children }: ReportSectionProps) {
   const headingId = `${id}-heading`;
-  const kicker = title ? label : aside;
-  const isCell = variant === "cell";
-
-  const shell = isCell
-    ? `rounded-card border border-rule p-cell ${tone === "accent" ? "bg-accent-soft" : "bg-surface"}`
-    : "mx-auto w-full max-w-page px-5 py-section-sm sm:px-8 md:py-section";
+  const isPage = variant === "page";
 
   return (
-    <section id={id} aria-labelledby={headingId} className={`${shell} ${className}`.trim()}>
-      <div className={`flex items-end justify-between gap-6 ${isCell ? "mb-5" : "mb-8 md:mb-10"}`}>
-        <div>
-          <p className="flex items-center gap-3 font-mono text-label uppercase text-muted">
-            <span className="text-accent">{index}</span>
-            <span aria-hidden="true" className="h-px w-6 bg-rule" />
-            {kicker && <span>{kicker}</span>}
-          </p>
-          <h2 id={headingId} className={`mt-3 font-display font-normal ${isCell ? "text-card-title" : "text-title"}`}>
-            {title ?? label}
+    <section id={id} aria-labelledby={headingId} className={`${GROUNDS[ground]} text-ink`}>
+      <div className={`mx-auto w-full max-w-page px-5 sm:px-8 ${isPage ? "py-section-sm md:py-section" : "pb-section-sm md:pb-section"}`}>
+        <div className={`grid gap-x-12 gap-y-4 ${lead ? "lg:grid-cols-12 lg:items-end" : ""}`}>
+          <h2 id={headingId} className={`text-balance font-display font-bold lg:col-span-7 ${isPage ? "text-title" : "text-card-title"}`}>
+            {title}
           </h2>
+          {lead && <p className="max-w-prose text-lg leading-relaxed text-muted lg:col-span-5">{lead}</p>}
         </div>
-        {glyph && (
-          <div aria-hidden="true" className="hidden shrink-0 text-accent sm:block">
-            {glyph}
-          </div>
-        )}
+        <div className={isPage ? "mt-8 md:mt-10" : "mt-5"}>{children}</div>
       </div>
-      {children}
     </section>
   );
 }

@@ -2,39 +2,70 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Color tokens as RGB triplets. Spec: docs/superpowers/specs/2026-11-24-blend-design.md */
+/* Color tokens as RGB triplets. Spec: docs/superpowers/specs/2026-12-25-desk-design.md */
 @layer base {
   :root {
     color-scheme: light;
-    --paper: 243 237 226;
-    --surface: 251 247 240;
-    --ink: 31 27 23;
-    --muted: 91 82 72;
-    --rule: 221 210 193;
-    --accent: 161 75 42;
-    --accent-soft: 244 227 214;
+    --paper: 255 255 255;
+    --surface: 244 247 249;
+    --ink: 27 38 45;
+    --muted: 74 90 100;
+    --rule: 212 218 222;
+    --accent: 184 35 26;
+    --accent-soft: 251 230 226;
     --on-accent: 255 255 255;
-    --chart: 194 182 163;
-    --live: 47 138 82;
+    --chart: 143 169 188;
+
+    /* The desk picture runs on past its edges, so these must equal the colors in public/images/desk/desk-light.svg. */
+    --wall: 240 228 210;
+    --band: 230 214 191;
+    --wood: 192 138 91;
+    --wood-top: 168 116 71;
+    --wood-edge: 140 93 56;
   }
 
   .dark {
     color-scheme: dark;
-    --paper: 32 27 23;
-    --surface: 42 36 31;
+    --paper: 29 26 34;
+    --surface: 40 36 47;
     --ink: 243 236 226;
-    --muted: 189 177 161;
-    --rule: 62 53 45;
-    --accent: 230 154 112;
-    --accent-soft: 67 48 42;
-    --on-accent: 29 18 10;
-    --chart: 100 90 78;
-    --live: 108 200 147;
+    --muted: 189 181 192;
+    --rule: 67 61 76;
+    --accent: 255 138 107;
+    --accent-soft: 74 44 40;
+    --on-accent: 42 14 8;
+    --chart: 109 135 153;
+
+    /* From public/images/desk/desk-dark.svg */
+    --wall: 44 40 51;
+    --band: 37 33 43;
+    --wood: 110 75 56;
+    --wood-top: 92 61 46;
+    --wood-edge: 69 45 34;
+  }
+
+  /* The research band is a dark monitor in both themes. Components inside it need no changes. */
+  .screen,
+  .dark .screen {
+    --paper: 27 38 45;
+    --surface: 38 52 61;
+    --ink: 244 241 234;
+    --muted: 180 193 201;
+    --rule: 75 93 105;
+    --accent: 255 148 102;
+    --accent-soft: 70 56 52;
+    --on-accent: 27 38 45;
+    --chart: 123 211 192;
+  }
+
+  .dark .screen {
+    --paper: 15 26 34;
+    --surface: 26 40 49;
   }
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem; /* height of the sticky navbar plus breathing room */
+    scroll-padding-top: 5rem; /* height of the sticky navbar plus breathing room */
   }
 
   body {
@@ -66,6 +97,17 @@
 }
 
 @layer components {
+  /* Wall and wood behind the desk picture, so the scene has no edges on wide screens. Stops follow its 540-unit height. */
+  .desk-stage {
+    background: linear-gradient(
+      rgb(var(--wall)) 64.07%,
+      rgb(var(--band)) 64.07% 73.7%,
+      rgb(var(--wood-top)) 73.7% 74.44%,
+      rgb(var(--wood)) 74.44% 96.3%,
+      rgb(var(--wood-edge)) 96.3%
+    );
+  }
+
   /* Underline that grows from the left on hover and keyboard focus. */
   .link-grow {
     background-image: linear-gradient(currentColor, currentColor);
@@ -100,32 +142,7 @@
   }
 }
 
-/* Border color is listed so hover states on revealed cells still animate. */
-.reveal {
-  transition:
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s),
-    border-color 250ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal-pending {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    transition: none;
-  }
-}
-
 @media print {
-  .reveal-pending {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
   /* Collapsed accordions print fully, with or without JavaScript. */
   details::details-content {
     block-size: auto !important;

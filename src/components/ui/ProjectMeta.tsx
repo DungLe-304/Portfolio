@@ -7,7 +7,7 @@ interface ProjectLinksProps {
 
 export function ProjectLinks({ links }: ProjectLinksProps) {
   return (
-    <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium">
+    <ul className="flex flex-wrap gap-x-5 gap-y-1 font-medium">
       {links.map((link) => (
         <li key={link.href}>
           <a
@@ -37,7 +37,7 @@ export function StackTags({ stack }: StackTagsProps) {
   return (
     <ul aria-label="Stack" className="flex flex-wrap gap-1.5">
       {stack.map((item) => (
-        <li key={item} className="rounded-tag border border-rule bg-paper px-2 py-0.5 font-mono text-xs leading-5">
+        <li key={item} className="rounded-tag bg-surface px-2 py-0.5 text-sm">
           {item}
         </li>
       ))}
