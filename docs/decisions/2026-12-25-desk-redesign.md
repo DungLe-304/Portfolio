@@ -25,3 +25,4 @@ The owner's pick. It was recommended because it matches the README the owner lik
 - When the README picture changes, rebuild the site's pictures too.
 - The ID photo was deleted. The site shows no photo until the owner sends a more natural one.
 - The owner also approved deleting the unused certificate files, including the Google Gemini ones that [[2026-11-23-portfolio-redesign-design]] had kept.
+- On phones the navbar floats instead of filling the width. Safari on the owner's iPhone, in dark appearance with the site in light mode, would not color or cover the area behind the status bar, so a full-width bar looked cut off.

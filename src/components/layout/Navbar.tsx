@@ -31,11 +31,10 @@ export default function Navbar({ name, links, resumeLink, sections, actions }: N
   }, [menuOpen]);
 
   return (
-    // iPhone Safari draws the page behind the status bar, above the top of the header. The strip covers it there.
-    // Without the transform, WebKit crops the strip at the top of the document.
-    <header className="sticky top-0 z-40 transform-gpu bg-wall before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-32 before:bg-wall">
+    // Floats on phones: iPhone Safari shows the page behind the status bar, so a full-width bar would leave a strip of page above it.
+    <header className="sticky top-2.5 z-40 mx-3 mt-2.5 rounded-card border border-ink/15 bg-wall shadow-lift md:top-0 md:mx-0 md:mt-0 md:rounded-none md:border-0 md:shadow-none">
       <nav aria-label="Primary">
-        <div className="mx-auto flex h-16 w-full max-w-page items-center justify-between gap-5 px-5 sm:px-8">
+        <div className="mx-auto flex h-14 w-full max-w-page items-center justify-between gap-5 pl-4 pr-3 md:h-16 md:px-8">
           <a href="#top" className="group inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap font-display text-xl font-bold">
             <Mark className="transition-transform duration-slow group-hover:-rotate-6" />
             {name}
@@ -78,7 +77,7 @@ export default function Navbar({ name, links, resumeLink, sections, actions }: N
         <ul
           id="mobile-menu"
           hidden={!menuOpen}
-          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink/15 px-5 py-2 sm:px-8 md:hidden"
+          className="absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-card border border-ink/15 bg-wall px-5 py-2 shadow-lift md:hidden"
         >
           {links.map((link) => (
             <li key={link.href}>
