@@ -1,9 +1,9 @@
 ---
-updated: 2026-12-25 04:00
+updated: 2026-12-25 04:10
 last_agent: Claude Code
 status: in progress
 branch: claude/project-thread-ndq3nh
-commit: a769fed
+commit: 90ec775
 ---
 
 # Handoff
@@ -18,7 +18,7 @@ The site is redesigned as "The desk", the direction the owner picked from two mo
 - New: the clickable desk with prepared questions, the hospital and model switch in Research, the project filter, and a data picture on each project card.
 - `src/content/resume.ts`: shorter summaries and the new intro. The VinSmart bullets are word for word as before, and no claim was added.
 - Deleted with the owner's approval, because nothing in the site uses them: `SectionGlyph.tsx`, `SkillGrid.tsx`, `Reveal.tsx` and its styles, the Newsreader fonts and their license, `avatar.jpg`, `sepsis-auroc.png`, `logos/vinsmart-future.jpg`, both certificate PDFs, and `google-gemini.jpg`. They remain in git history.
-- Navbar: a strip in the wall color above the header, because the owner saw the page show through behind the status bar in Safari on an iPhone.
+- Navbar: a strip in the wall color above the header, because the owner saw the page show through behind the status bar in Safari on an iPhone. The first version worked only in dark mode there, so the header now also has a transform that stops WebKit from cropping the strip.
 - `AGENTS.md`, the project brief, and the ideas list match the new design.
 
 ## Modified / uncommitted files
@@ -26,16 +26,17 @@ None. `docs/personal-notes.md` is ignored by git on purpose.
 
 ## Test/build status
 - Tests: there is no test runner. `npx tsc --noEmit`, `npm run lint`, and `npm run build` pass with no warnings.
-- Verified (Chromium only, local production build):
+- Verified (Chromium, local production build, unless a line says otherwise):
   - No sideways scroll from 320px to 1920px, and no console warnings or errors at 375px and 1440px in both themes.
   - axe-core finds no WCAG A or AA problem at 375px and 1440px in both themes, with every accordion open.
   - All eight anchors, all project anchors, and the three resume PDFs work.
+  - In WebKitGTK at 393px: the first screen, the sticky header after scrolling, the search dialog, and the theme switch.
   - Light is the default. The round light on the desk switches the theme and saves the choice.
   - The Research switch shows 58.3/25.0, 82.0/26.5, and 88.5/47.9 for the three states tried, as in the table below it.
   - The project filter, a desk link to a card the filter had hidden, the prepared questions, the honors pictures, and the command menu.
   - For print, all accordions open and all project cards show after a filter was used. Without JavaScript, the first screen shows.
 - Not verified:
-  - The status bar strip on a real iPhone. Chromium has no such area. A page with the header pushed down 59px showed the strip covering the content above it.
+  - The status bar strip in light mode on a real iPhone. The owner saw it work in dark mode on 2026-12-25. Chromium has no such area. A page with the header pushed down 59px showed the strip covering the content above it.
   - The site in Safari and Firefox. Only the owner can check this for now.
   - The updated `git-committer` agent. It has not been run since its trailer changed.
   - How `docs/` looks and links as a vault in Obsidian. No agent has opened it there.
@@ -48,6 +49,6 @@ None. `docs/personal-notes.md` is ignored by git on purpose.
 - `pdftotext` is not installed on the owner's Mac, so a scan that uses it finds nothing and looks clean. Extract the text with macOS PDFKit (Swift), and confirm that the output is not empty.
 
 ## Next steps
-1. Owner: scroll the live site in Safari on the iPhone, and check that nothing shows above the "Dung C. Le" bar, also after opening and closing the search or a picture.
+1. Owner: scroll the live site in Safari on the iPhone, and check in light mode that nothing shows above the "Dung C. Le" bar, also after opening and closing the search or a picture.
 2. Owner, optional: send a natural photo, and one or two sentences on why health data. An agent then adds them.
 3. Owner: wake the RoofWatt demo before sending applications.
