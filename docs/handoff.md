@@ -1,9 +1,9 @@
 ---
-updated: 2026-12-25 01:51
+updated: 2026-12-25 01:53
 last_agent: Claude Code
 status: wrapped up
 branch: main
-commit: f8b0d4e
+commit: 23d9981
 ---
 
 # Handoff
@@ -20,6 +20,7 @@ Keep the site, the resumes, and the profile README (`DungLe-304/DungLe-304`) con
 - `docs/project-brief.md`, `docs/ideas.md`, and the uncommitted `docs/personal-notes.md`: new.
 - `.gitignore`: ignores the personal notes and the Obsidian workspace files.
 - `docs/devlog/2026-12-25.md`: added this session's entry.
+- `.claude/agents/git-committer.md`: the commit trailer now names Claude Opus 5.6. The Codex counterpart signs as Codex and needs no change.
 
 ## Modified / uncommitted files
 None. `docs/personal-notes.md` is ignored by git on purpose.
@@ -30,12 +31,12 @@ None. `docs/personal-notes.md` is ignored by git on purpose.
 - Verified by the session before this one: the Coding Agent Teamwork card at both widths and in both themes, "View diagram", and the live files against the owner's files by SHA-256.
 - Not verified:
   - The site in Safari and Firefox, especially the `::details-content` accordion animation in Experience. Only the owner can check this for now.
+  - The updated `git-committer` agent. It has not been run since its trailer changed.
   - How `docs/` looks and links as a vault in Obsidian. No agent has opened it there.
 
 ## Blockers and known issues
 - `roofwatt.streamlit.app` sleeps without visitors and then shows a wake-up button. It was asleep on 2026-12-22 and was not checked this session.
 - The blue backdrop of `public/images/avatar.jpg` clashes with the cream theme.
-- `.claude/agents/git-committer.md` signs commits as Claude Opus 5.5, which may be out of date.
 - `Project.problem` in `src/content/resume.ts` is not displayed by any component.
 - Earlier commits still contain the removed VinSmart claims and old resume PDFs. History is not to be rewritten.
 - LinkedIn returns 999 to automated link checks. The owner treats that as passing.
