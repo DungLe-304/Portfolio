@@ -347,21 +347,21 @@ export const resume: Resume = {
       date: "December 2026",
       problem: "How can different AI coding agents work together on the same project?",
       approach:
-        "Built a zero-dependency Bash and Markdown toolkit that lets Claude Code, OpenAI Codex and Google Antigravity hand off sessions, work in parallel in separate git worktrees, and use helper agents on the same repository.",
+        "Built a zero-dependency Bash and Markdown toolkit that lets Claude Code, OpenAI Codex and Google Antigravity hand off sessions, work in parallel in separate git worktrees, use helper agents, and review each other's changes in one repository. Each handoff lists what was verified and what still needs a check.",
       results: [
-        "Shipped 10+ open-source releases (MIT License), with 120+ automated tests run by CI on Linux, macOS and Windows.",
+        "Shipped 15+ open-source releases (MIT License), with 150+ automated tests run by CI on Linux, macOS and Windows.",
         "Tested all nine main-agent and helper pairings of the three tools; each followed the rules in one run on a small repo.",
       ],
       stack: ["Bash", "Git", "GitHub Actions", "Markdown"],
       links: [
         { label: "GitHub", href: "https://github.com/DungLe-304/coding-agent-teamwork" },
-        { label: "View diagram", href: "/images/projects/coding-agent-teamwork-overview.png" },
+        { label: "View diagram", href: "/images/projects/coding-agent-teamwork-overview-v2.png" },
       ],
       image: {
-        src: "/images/projects/coding-agent-teamwork-overview.png",
-        alt: "Overview of coding-agent-teamwork: Claude Code, OpenAI Codex and Google Antigravity hand off work through files in one git repository, work in parallel in separate worktrees, and use helper agents that report back.",
+        src: "/images/projects/coding-agent-teamwork-overview-v2.png",
+        alt: "Overview of coding-agent-teamwork: Claude Code, OpenAI Codex and Google Antigravity hand off work through files in one git repository, work in parallel in separate worktrees, use helper agents that report back, review each other's changes, and list what is verified and what is not.",
         width: 2560,
-        height: 1936,
+        height: 2524,
       },
     },
     {

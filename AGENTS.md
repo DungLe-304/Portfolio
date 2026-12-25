@@ -91,7 +91,7 @@ When changing a skill or agent, update its counterpart in the same session.
 Read this before starting work. Before ending a session, overwrite the sections below so they describe the current state. Keep entries short, and leave history to git.
 
 ## Last Active Agent
-Claude Code (`claude-opus-5-6`), 2026-12-23
+Claude Code (`claude-opus-5-6`), 2026-12-25
 
 ## Current Objective
 Reposition the resume, GitHub profile, and site toward health data research (spec: `docs/superpowers/specs/2026-12-18-health-research-positioning-design.md`). Both resumes and the profile README are done. The site follows the owner's 2026-12-21 resumes, and those changes are committed to `main`.
@@ -116,8 +116,8 @@ Owner decisions (2026-12-22, replacing earlier ones on the same topics):
 ## Completed
 - Site: the sepsis project is a full-width Research section that replaces Highlights. All other projects use one compact card. Skills is now "Methods & Tools" (the anchor is still `#skills`).
 - Two resumes on the site: `DungLe_Resume_HealthcareResearch.pdf` ("Research Resume", primary) and `DungLe_Resume.pdf` ("General Resume"). The navbar text stays "Resume" because the longer label wraps at 768px. The unlinked `dung-le-resume.pdf` is a copy of `DungLe_Resume.pdf` so old links work; update both together.
-- General resume PDF replaced on 2026-12-23 with the owner's version that names Coding Agent Teamwork. The research resume does not mention that project.
-- Coding Agent Teamwork (repo `coding-agent-teamwork`) was renamed on 2026-12-23 on the site and in the profile README. Its slug, and so its anchor, is `#coding-agent-teamwork`. Its card shows `coding-agent-teamwork-overview.png`, and "View diagram" opens the same file at full size, because the smallest text is hard to read on the card.
+- General resume PDF replaced on 2026-12-25 with the owner's version that has the updated Coding Agent Teamwork entry. The research resume does not mention that project.
+- Coding Agent Teamwork (repo `coding-agent-teamwork`) was renamed on 2026-12-23 on the site and in the profile README. Its slug, and so its anchor, is `#coding-agent-teamwork`. On 2026-12-25 its text (15+ releases, 150+ tests, agents review each other's changes) was updated on the site and in the profile README, and the site got a new image. Its card shows `coding-agent-teamwork-overview-v2.png` (use a new file name for each new version, so that visitors do not see a cached image), and "View diagram" opens the same file at full size, because the smallest text is hard to read on the card.
 - VinSmart Future bullets match the resume word for word. The owner cannot support the earlier claims about this role, so do not restore them from git history.
 - GPA updated to 3.79 on the site and the resume (owner-confirmed).
 - The former "Walmart" project is now "Supermarket Sales Analytics Dashboard", because the data is not Walmart's. It credits its source tutorial and covers the dbt, Airflow, and Docker pipeline. The repo is now `supermarket-sales-analytics`; the slug, image names, and `walmart_dashboard.html` file name are unchanged.
