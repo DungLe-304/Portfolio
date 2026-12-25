@@ -1,9 +1,9 @@
 ---
-updated: 2026-12-25 03:35
+updated: 2026-12-25 03:45
 last_agent: Claude Code
 status: in progress
 branch: claude/project-thread-ndq3nh
-commit: 24e5286
+commit: 072a1ae
 ---
 
 # Handoff
@@ -11,12 +11,13 @@ commit: 24e5286
 Goals: [[project-brief]]. Design: [[2026-12-25-desk-design]]. Owner decisions: [[2026-12-25-desk-redesign]], [[2026-12-21-resumes-and-site-content]], [[2026-12-22-roles-projects-skills]]. Earlier work: [[before-2026-12-25]].
 
 ## Current objective
-Redesign the whole site as "The desk", the direction the owner picked from two mockups. It matches the profile README (`DungLe-304/DungLe-304`). The owner looks at a preview before anything reaches `main`.
+The site is redesigned as "The desk", the direction the owner picked from two mockups, to match the profile README (`DungLe-304/DungLe-304`). The owner approved the result on 2026-12-25.
 
 ## Done this session
 - Every section, the navbar, the footer, the theme colors, the fonts, the icon, and the Open Graph image are redesigned. New page order: Research, Projects, Experience, Leadership, Education, Skills, Honors, Contact.
 - New: the clickable desk with prepared questions, the hospital and model switch in Research, the project filter, and a data picture on each project card.
 - `src/content/resume.ts`: shorter summaries and the new intro. The VinSmart bullets are word for word as before, and no claim was added.
+- Deleted with the owner's approval, because nothing in the site uses them: `SectionGlyph.tsx`, `SkillGrid.tsx`, `Reveal.tsx` and its styles, the Newsreader fonts and their license, `avatar.jpg`, `sepsis-auroc.png`, and `logos/vinsmart-future.jpg`. They remain in git history.
 - `AGENTS.md`, the project brief, and the ideas list match the new design.
 
 ## Modified / uncommitted files
@@ -38,14 +39,15 @@ None. `docs/personal-notes.md` is ignored by git on purpose.
   - How `docs/` looks and links as a vault in Obsidian. No agent has opened it there.
 
 ## Blockers and known issues
-- No component uses these files any more. They stay until the owner agrees to delete them: `src/components/ui/SectionGlyph.tsx`, `SkillGrid.tsx`, `Reveal.tsx`, `src/app/fonts/newsreader-*.woff2`, `src/app/fonts/OFL.txt`, `public/images/avatar.jpg`, and `public/images/projects/sepsis-auroc.png`.
+- The site does not use `public/documents/certificates/claude-code-in-action.pdf`, `google-gemini.pdf`, or `public/images/certifications/google-gemini.jpg`. They were kept because their public links may be used elsewhere, and [[2026-11-23-portfolio-redesign-design]] says the Gemini files stay.
+- The old mockup in `docs/superpowers/mockups/` no longer shows its portrait and font, because those files were deleted.
 - `roofwatt.streamlit.app` sleeps without visitors and then shows a wake-up button. It was not checked this session.
 - Earlier commits still contain the removed VinSmart claims and old resume PDFs. History is not to be rewritten.
 - LinkedIn returns 999 to automated link checks. The owner treats that as passing.
 - `pdftotext` is not installed on the owner's Mac, so a scan that uses it finds nothing and looks clean. Extract the text with macOS PDFKit (Swift), and confirm that the output is not empty.
 
 ## Next steps
-1. Owner: look at the preview, also in Safari, and approve it or ask for changes.
-2. Owner: say whether to delete the unused files listed above.
+1. Owner: open the live site in Safari and Firefox.
+2. Owner: say whether the three unused certificate files can go too.
 3. Owner, optional: send a natural photo, and one or two sentences on why health data. An agent then adds them.
 4. Owner: wake the RoofWatt demo before sending applications.

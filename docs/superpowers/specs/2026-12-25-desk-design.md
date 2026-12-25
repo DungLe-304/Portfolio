@@ -52,5 +52,5 @@ Display type is Gabarito, and text is Geist. Accent is the red of the first robo
 `public/images/desk/` and `public/images/projects/*-card-*.svg` are generated from the README's picture script by `build_site_assets.py`. Both scripts are in the owner's project files, under `github-readme/` and `portfolio-redesign/`.
 
 ## Open
-- A natural photo of the owner. The ID photo is no longer shown, but the file stays.
+- A natural photo of the owner. The ID photo was removed.
 - One or two sentences from the owner on why health data.
