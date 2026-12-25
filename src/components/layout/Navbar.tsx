@@ -32,7 +32,7 @@ export default function Navbar({ name, links, resumeLink, sections, actions }: N
 
   return (
     // Floats on phones: iPhone Safari shows the page behind the status bar, so a full-width bar would leave a strip of page above it.
-    <header className="sticky top-2.5 z-40 mx-3 mt-2.5 rounded-card border border-ink/15 bg-wall shadow-lift md:top-0 md:mx-0 md:mt-0 md:rounded-none md:border-0 md:shadow-none">
+    <header className="sticky top-2.5 z-40 mx-3 mt-2.5 rounded-card border border-ink/15 bg-wall shadow-lift dark:shadow-none md:top-0 md:mx-0 md:mt-0 md:rounded-none md:border-0 md:shadow-none">
       <nav aria-label="Primary">
         <div className="mx-auto flex h-14 w-full max-w-page items-center justify-between gap-5 pl-4 pr-3 md:h-16 md:px-8">
           <a href="#top" className="group inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap font-display text-xl font-bold">
@@ -77,7 +77,7 @@ export default function Navbar({ name, links, resumeLink, sections, actions }: N
         <ul
           id="mobile-menu"
           hidden={!menuOpen}
-          className="absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-card border border-ink/15 bg-wall px-5 py-2 shadow-lift md:hidden"
+          className="absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-card border border-ink/15 bg-wall px-5 py-2 shadow-lift dark:shadow-none md:hidden"
         >
           {links.map((link) => (
             <li key={link.href}>
