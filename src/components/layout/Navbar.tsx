@@ -31,7 +31,8 @@ export default function Navbar({ name, links, resumeLink, sections, actions }: N
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 bg-wall">
+    // iPhone Safari draws the page behind the status bar, above the top of the header. The strip covers it there.
+    <header className="sticky top-0 z-40 bg-wall before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-32 before:bg-wall">
       <nav aria-label="Primary">
         <div className="mx-auto flex h-16 w-full max-w-page items-center justify-between gap-5 px-5 sm:px-8">
           <a href="#top" className="group inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap font-display text-xl font-bold">
