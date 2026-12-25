@@ -31,3 +31,7 @@ next-env.d.ts
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Obsidian workspace state and private notes
+docs/.obsidian/workspace*.json
+docs/personal-notes.md

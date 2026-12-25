@@ -1,12 +1,11 @@
 # AGENTS.md
 
-Single source of truth for Claude Code and OpenAI Codex. `CLAUDE.md` only imports this file, so edit shared context here.
-
-# Part 1: Static Project Context
+Single source of truth for the rules that Claude Code, OpenAI Codex, and Google Antigravity share. `CLAUDE.md` only imports this file. Session state is in `docs/handoff.md`, never here.
 
 ## Overview
 Single-page portfolio for Dung C. Le (a.k.a. Tony Le; Data Science, Truman State University), used for Summer 2027 applications: health data research first; data analyst, data science and data engineering internships second.
 The site is fully static: no API routes, database, or environment variables. It deploys on Vercel, with no `vercel.json` or CI config in the repo.
+Goals and scope: `docs/project-brief.md`.
 
 ## Tech Stack
 - Next.js 16.4.6 (App Router), React 19, TypeScript 5.9 (`strict`)
@@ -28,7 +27,8 @@ src/styles/globals.css   Tailwind entry, theme variables, reveal and print style
 src/types/               Ambient type declarations
 public/images/           avatar.jpg, projects/, awards/, certifications/, logos/
 public/documents/        Resume, certificates, pitch deck
-docs/superpowers/        Redesign spec and implementation plan
+docs/                    Obsidian vault: brief, handoff, devlog/, decisions/, ideas
+docs/superpowers/        Design specs, plan, and mockups
 .claude/                 Claude Code agents, skills, launch config, coding guidelines
 .agents/skills/          Codex skills
 .codex/agents/           Codex agents
@@ -49,7 +49,7 @@ There is no test runner. A change is verified when:
 - For UI changes, the affected section is checked at 375px and 1440px in light and dark mode, with no console errors.
 
 ## Coding Conventions
-- **Content:** every fact comes from the owner's resume or an owner-confirmed item. Keep content in `src/content/resume.ts`, not in components.
+- **Content:** every fact comes from the owner's resume or an owner-confirmed item. Keep content in `src/content/resume.ts`, not in components. Read `docs/decisions/` before changing a fact, project, skill, or document.
 - **Components:** use TypeScript with explicit prop interfaces. Default to Server Components; add `"use client"` only when required.
 - **Sections:** wrap non-hero sections in `ui/ReportSection` (`variant="page"` for full sections, `"cell"` for the closing bento band). Use `ui/Reveal` for scroll motion. Content must stay visible without JavaScript and in print: accordions use native `<details>` that open for print.
 - **Navigation:** anchors are `#research`, `#experience`, `#projects`, `#skills`, `#leadership`, `#honors`, `#education`, `#contact`. Nav links live in `resume.nav`.
@@ -84,79 +84,86 @@ Full text: `.claude/karpathy-guidelines.md`.
 
 When changing a skill or agent, update its counterpart in the same session.
 
----
+## Recommended skills
+Names usually have no plugin prefix; your tool may show one. If a skill is missing,
+tell the user once, then work without it. Never install it.
+- `frontend-design`: when changing the look or layout of a section
+- `web-design-guidelines`: when reviewing a UI change
+- `accessibility-review`: when changing colors, navigation, or interaction
+- `react-best-practices`: when writing or refactoring components
+- `humanizer`: when editing site or README text, without changing any fact
 
-# Part 2: Dynamic Handoff Ledger
+## Verify
+How to see a change work, beyond the tests. Never use production or real user data.
+- Page: `npm run build`, then `npm run start -- -p 3111`, and open http://localhost:3111 at
+  375px and 1440px. No sideways scroll and no console warnings or errors.
+- Theme: clear the site's localStorage and reload. The page is light, and the toggle
+  switches it to dark.
+- Links: all eight nav anchors exist, and both resume links return 200.
+- Needs the user: Safari and Firefox, the live site, and the RoofWatt demo
 
-Read this before starting work. Before ending a session, overwrite the sections below so they describe the current state. Keep entries short, and leave history to git.
+## Code Review Rules
+- Reviewing: report what the change breaks or makes worse, such as wrong results, lost data,
+  security problems, or a broken rule of this file. Give the file and line, and how it goes
+  wrong. Leave out style. "No findings" is a good answer. Edit nothing unless the user asks.
+- Answering a review: check each finding against the code first, whoever wrote it. Fix what
+  holds, and say which findings you reject and why. Put what stays open under Next steps in
+  the handoff.
+- Always check, in this project: a claim that neither the resume nor the owner supports,
+  especially about VinSmart; sepsis results shown without their limitations; and
+  `dung-le-resume.pdf` no longer matching `DungLe_Resume.pdf`
 
-## Last Active Agent
-Claude Code (`claude-opus-5-6`), 2026-12-25
-
-## Current Objective
-Reposition the resume, GitHub profile, and site toward health data research (spec: `docs/superpowers/specs/2026-12-18-health-research-positioning-design.md`). Both resumes and the profile README are done. The site follows the owner's 2026-12-21 resumes, and those changes are committed to `main`.
-
-The "Paper-first" redesign (V2 of the Vercel × Anthropic blend) is live. It was merged into `main` through PR #1 (merge commit `9436d4e`), and the `redesign/blend` branch has been deleted.
-
-Owner decisions (2026-11-24):
-- V2 Paper-first was picked over V1 Grid-first.
-- The site is light by default for everyone. Dark mode applies only after the visitor toggles it.
-- Visual changes only: every fact, number, link, and section stays.
-
-Owner decisions (2026-12-21):
-- The healthcare resume is the primary download and the general resume is second.
-- Differences between the site and the resumes that the owner reviewed stay as they are: RoofWatt MW and CO₂ figures, the Supermarket project, and President's List are on the site but in neither resume. Coursework is in a resume but not on the site.
-
-Owner decisions (2026-12-22, replacing earlier ones on the same topics):
-- Target roles are data analyst, data science and data engineering internships. The headline, availability, and intro stay focused on health data research.
-- Coding Agent Teamwork is on the site, right after RoofWatt.
-- PyTorch, FastAPI, Flask, MongoDB, TypeScript, and Azure are removed from the site's skills. The other skills stay.
-- The SAT results lead with the 18.5-point public/private gap. The correlations (r) stay only in the chart.
-
-## Completed
-- Site: the sepsis project is a full-width Research section that replaces Highlights. All other projects use one compact card. Skills is now "Methods & Tools" (the anchor is still `#skills`).
-- Two resumes on the site: `DungLe_Resume_HealthcareResearch.pdf` ("Research Resume", primary) and `DungLe_Resume.pdf` ("General Resume"). The navbar text stays "Resume" because the longer label wraps at 768px. The unlinked `dung-le-resume.pdf` is a copy of `DungLe_Resume.pdf` so old links work; update both together.
-- General resume PDF replaced on 2026-12-25 with the owner's version that has the updated Coding Agent Teamwork entry. The research resume does not mention that project.
-- Coding Agent Teamwork (repo `coding-agent-teamwork`) was renamed on 2026-12-23 on the site and in the profile README. Its slug, and so its anchor, is `#coding-agent-teamwork`. On 2026-12-25 its text (15+ releases, 150+ tests, agents review each other's changes) was updated on the site and in the profile README, and the site got a new image. Its card shows `coding-agent-teamwork-overview-v2.png` (use a new file name for each new version, so that visitors do not see a cached image), and "View diagram" opens the same file at full size, because the smallest text is hard to read on the card.
-- VinSmart Future bullets match the resume word for word. The owner cannot support the earlier claims about this role, so do not restore them from git history.
-- GPA updated to 3.79 on the site and the resume (owner-confirmed).
-- The former "Walmart" project is now "Supermarket Sales Analytics Dashboard", because the data is not Walmart's. It credits its source tutorial and covers the dbt, Airflow, and Docker pipeline. The repo is now `supermarket-sales-analytics`; the slug, image names, and `walmart_dashboard.html` file name are unchanged.
-- Skills: added LightGBM and a Data Engineering group (ETL, Airflow, dbt, Docker, CI/CD), confirmed by the owner. The current resumes do not list CI/CD.
-- RoofWatt counts: the agent screens 185 Houston office buildings and ranks the 171 large enough for solar.
-- Profile README (`DungLe-304/DungLe-304`): target roles, VinSmart bullets, project table (RoofWatt, Coding Agent Teamwork, SAT, Supermarket), and toolkit icons (no Azure) match the site. Update both when a shared fact changes.
-- Resume: the LaTeX source is kept outside the repo by the owner; the PDFs in `public/documents/` are the compiled copies.
-- Reference brief, V1/V2 mockups, and design spec are in `docs/superpowers/`.
-- Tokens and fonts (Geist, Geist Mono, Newsreader).
-- Rebuilt sections:
-  - Navbar and hero
-  - Experience accordion timeline
-  - Projects (compact cards since 2026-12-18)
-  - Skills linked to project stacks
-  - Closing bento band
-  - ⌘K menu
-- Production deploy of `9436d4e` succeeded on Vercel.
-- Lighthouse on the local production build:
-  - mobile: 95 / 100 / 100 / 100
-  - desktop: 100 in all four categories
-  - CLS is 0 on both.
-
-## Modified Files
-All work is committed on `main`. No work is in progress.
-
-## Known Issues
-1. **Browser coverage.** Automated checks ran in Chromium only. Safari and Firefox need a manual check, especially the `::details-content` accordion animation, which falls back to an instant open.
-2. **Portrait.** The bright blue backdrop of `avatar.jpg` still clashes with the cream. A version with a neutral or removed background would help.
-3. **Old claims in git history.** Earlier commits still contain the removed VinSmart claims and old resume PDFs. History is not to be rewritten.
-4. **Unrendered field.** `Project.problem` in `src/content/resume.ts` is not displayed by any component.
-5. **RoofWatt demo sleeps.** `roofwatt.streamlit.app` goes to sleep without visitors and then shows a wake-up button instead of the app. It was asleep on 2026-12-22.
-6. **Link checks.** LinkedIn returns 999 to automated visitors. The owner treats that as passing.
-7. **PDF text checks.** `pdftotext` is not installed on the owner's Mac, so a scan that uses it finds nothing and looks clean. Extract the text with macOS PDFKit (Swift) instead, and confirm that the output is not empty.
-
-## Immediate Next Steps
-1. Owner: send one or two sentences on why medicine for the site and profile README, and decide whether to show the resume's coursework on the site.
-2. Owner: check the live site in Safari and Firefox.
-3. Owner: wake the RoofWatt demo before sending applications.
-4. Owner: consider a portrait with a neutral or removed background.
+## Session protocol
+- Helper agents: you are a helper if your task text says so, or if another agent, not
+  the user, started you for one task. A session that the user opened is never a helper,
+  even if another agent wrote the prompt. A helper does only its task and skips the rest
+  of this protocol, except the limits on worktrees and personal notes. It ignores
+  docs/.session/active, and does not edit docs/handoff.md, docs/handoffs/, docs/devlog/,
+  or docs/decisions/. It does not commit, push, or switch branches unless its task says
+  so. It ends with a report: files changed, tests run, what it saw work, design choices,
+  and what is unfinished.
+- Using helpers: you own the handoff, devlog, and decision notes. Start the task text
+  with "You are a helper agent. Do only this task. Skip the session-start steps, do not
+  edit the handoff, devlog, or decision notes, do not commit, and report what you
+  changed." While a helper may edit this checkout, nobody else edits it, you included.
+  Check a helper's changes with `git diff` before relying on them, then record them in
+  the handoff as your own.
+- Handoff file: docs/handoff.md. But if docs/handoffs/<branch>.md exists for the current
+  branch, with each `/` in the branch name written as `-`, this is a parallel task: use
+  that file instead, stay within its Task section, and write the devlog to
+  docs/devlog/YYYY-MM-DD-<branch>.md. Do not edit docs/handoff.md, CHANGELOG.md, or
+  AGENTS.md: put what they need under "For the merge" in the task handoff.
+- Session start: read the handoff and run `git status`. Check whether the handoff is
+  stale: `status: in progress`, a different branch, or commits made after it (the
+  start-session skill has the commands). If docs/.session/active names another agent
+  working in this folder, ask the user before editing anything. Then summarize the
+  current state in 3 bullets before working.
+- Milestones: after each finished step, and before each commit, briefly update the
+  handoff in place: `status: in progress`, the other frontmatter fields, Done this
+  session, Modified / uncommitted files (as they will be after the commit), Test/build
+  status, and Next steps. No devlog entry yet. Pushing, merging, tagging, and releasing
+  are not milestones.
+- Verify, if this file has a Verify section: before you call a change in behavior done,
+  see it work, as that section says. Never use production or real user data for that.
+  In the handoff, "Verified" is only for what you ran and saw work yourself, after its
+  last change, with what you saw. A test or a helper's report is not enough. List every
+  other changed behavior under "Not verified", with the reason, and keep earlier entries
+  there until someone has verified them. This never blocks a handoff.
+- Never write push, pull request, CI, tag, or release status into the handoff: git and
+  GitHub already have it. If a failure needs a fix, list the fix under Next steps,
+  naming the failing test or file. If a next step depends on a push or release, add a
+  check, such as "Release v1.2, unless `git tag` already lists it".
+- Design choices: add a note to docs/decisions/ from docs/decisions/_template.md.
+- Session end (when the user says "wrap up"): overwrite the handoff with
+  `status: wrapped up`, describing the repo as it will be after the suggested commit.
+  Write docs/devlog/YYYY-MM-DD.md from the template (append a new section if the file
+  exists), and suggest a git commit message. If the session before yours was not wrapped
+  up, say in the devlog what it did, and name its agent. For a release, wrap up first and
+  include these files in the release commit.
+- Never put session state in AGENTS.md. Do not edit docs/personal-notes.md.
+- Only one agent edits a checkout at a time. Agents or helpers that edit in parallel each
+  have their own worktree and branch. Do not switch branches in a task worktree, and do
+  not change another task's worktree unless the user asks.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
