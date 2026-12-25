@@ -23,4 +23,5 @@ The owner's pick. It was recommended because it matches the README the owner lik
 - Projects now come before Experience, and Leadership and Education sit under Experience.
 - The desk colors in `src/styles/globals.css` must match `public/images/desk/*.svg`.
 - When the README picture changes, rebuild the site's pictures too.
-- The ID photo is not shown until the owner sends a more natural one.
+- The ID photo was deleted. The site shows no photo until the owner sends a more natural one.
+- The owner also approved deleting the unused certificate files, including the Google Gemini ones that [[2026-11-23-portfolio-redesign-design]] had kept.

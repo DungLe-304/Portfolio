@@ -29,7 +29,7 @@ src/lib/theme.ts         Reads and switches the theme
 src/styles/globals.css   Tailwind entry, theme variables, print styles
 src/types/               Ambient type declarations
 public/images/           desk/, projects/, awards/, certifications/
-public/documents/        Resume, certificates, pitch deck
+public/documents/        Resumes, pitch deck
 docs/                    Obsidian vault: brief, handoff, devlog/, decisions/, ideas
 docs/superpowers/        Design specs, plan, and mockups
 .claude/                 Claude Code agents, skills, launch config, coding guidelines

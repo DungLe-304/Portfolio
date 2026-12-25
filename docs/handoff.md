@@ -1,9 +1,9 @@
 ---
-updated: 2026-12-25 03:45
+updated: 2026-12-25 04:00
 last_agent: Claude Code
 status: in progress
 branch: claude/project-thread-ndq3nh
-commit: 072a1ae
+commit: a769fed
 ---
 
 # Handoff
@@ -17,7 +17,8 @@ The site is redesigned as "The desk", the direction the owner picked from two mo
 - Every section, the navbar, the footer, the theme colors, the fonts, the icon, and the Open Graph image are redesigned. New page order: Research, Projects, Experience, Leadership, Education, Skills, Honors, Contact.
 - New: the clickable desk with prepared questions, the hospital and model switch in Research, the project filter, and a data picture on each project card.
 - `src/content/resume.ts`: shorter summaries and the new intro. The VinSmart bullets are word for word as before, and no claim was added.
-- Deleted with the owner's approval, because nothing in the site uses them: `SectionGlyph.tsx`, `SkillGrid.tsx`, `Reveal.tsx` and its styles, the Newsreader fonts and their license, `avatar.jpg`, `sepsis-auroc.png`, and `logos/vinsmart-future.jpg`. They remain in git history.
+- Deleted with the owner's approval, because nothing in the site uses them: `SectionGlyph.tsx`, `SkillGrid.tsx`, `Reveal.tsx` and its styles, the Newsreader fonts and their license, `avatar.jpg`, `sepsis-auroc.png`, `logos/vinsmart-future.jpg`, both certificate PDFs, and `google-gemini.jpg`. They remain in git history.
+- Navbar: a strip in the wall color above the header, because the owner saw the page show through behind the status bar in Safari on an iPhone.
 - `AGENTS.md`, the project brief, and the ideas list match the new design.
 
 ## Modified / uncommitted files
@@ -34,12 +35,12 @@ None. `docs/personal-notes.md` is ignored by git on purpose.
   - The project filter, a desk link to a card the filter had hidden, the prepared questions, the honors pictures, and the command menu.
   - For print, all accordions open and all project cards show after a filter was used. Without JavaScript, the first screen shows.
 - Not verified:
+  - The status bar strip on a real iPhone. Chromium has no such area. A page with the header pushed down 59px showed the strip covering the content above it.
   - The site in Safari and Firefox. Only the owner can check this for now.
   - The updated `git-committer` agent. It has not been run since its trailer changed.
   - How `docs/` looks and links as a vault in Obsidian. No agent has opened it there.
 
 ## Blockers and known issues
-- The site does not use `public/documents/certificates/claude-code-in-action.pdf`, `google-gemini.pdf`, or `public/images/certifications/google-gemini.jpg`. They were kept because their public links may be used elsewhere, and [[2026-11-23-portfolio-redesign-design]] says the Gemini files stay.
 - The old mockup in `docs/superpowers/mockups/` no longer shows its portrait and font, because those files were deleted.
 - `roofwatt.streamlit.app` sleeps without visitors and then shows a wake-up button. It was not checked this session.
 - Earlier commits still contain the removed VinSmart claims and old resume PDFs. History is not to be rewritten.
@@ -47,7 +48,6 @@ None. `docs/personal-notes.md` is ignored by git on purpose.
 - `pdftotext` is not installed on the owner's Mac, so a scan that uses it finds nothing and looks clean. Extract the text with macOS PDFKit (Swift), and confirm that the output is not empty.
 
 ## Next steps
-1. Owner: open the live site in Safari and Firefox.
-2. Owner: say whether the three unused certificate files can go too.
-3. Owner, optional: send a natural photo, and one or two sentences on why health data. An agent then adds them.
-4. Owner: wake the RoofWatt demo before sending applications.
+1. Owner: scroll the live site in Safari on the iPhone, and check that nothing shows above the "Dung C. Le" bar, also after opening and closing the search or a picture.
+2. Owner, optional: send a natural photo, and one or two sentences on why health data. An agent then adds them.
+3. Owner: wake the RoofWatt demo before sending applications.
