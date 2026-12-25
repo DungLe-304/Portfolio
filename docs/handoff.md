@@ -1,9 +1,9 @@
 ---
-updated: 2026-12-25 04:30
+updated: 2026-12-25 04:33
 last_agent: Claude Code
-status: in progress
+status: wrapped up
 branch: claude/project-thread-ndq3nh
-commit: d1ab0bb
+commit: 97d044f
 ---
 
 # Handoff
@@ -11,14 +11,14 @@ commit: d1ab0bb
 Goals: [[project-brief]]. Design: [[2026-12-25-desk-design]]. Owner decisions: [[2026-12-25-desk-redesign]], [[2026-12-21-resumes-and-site-content]], [[2026-12-22-roles-projects-skills]]. Earlier work: [[before-2026-12-25]].
 
 ## Current objective
-The site is redesigned as "The desk", the direction the owner picked from two mockups, to match the profile README (`DungLe-304/DungLe-304`). The owner approved the result on 2026-12-25.
+The site is redesigned as "The desk", the direction the owner picked from two mockups, to match the profile README (`DungLe-304/DungLe-304`). The owner approved the result on 2026-12-25. Nothing is left to build unless the owner asks.
 
 ## Done this session
 - Every section, the navbar, the footer, the theme colors, the fonts, the icon, and the Open Graph image are redesigned. New page order: Research, Projects, Experience, Leadership, Education, Skills, Honors, Contact.
 - New: the clickable desk with prepared questions, the hospital and model switch in Research, the project filter, and a data picture on each project card.
 - `src/content/resume.ts`: shorter summaries and the new intro. The VinSmart bullets are word for word as before, and no claim was added.
 - Deleted with the owner's approval, because nothing in the site uses them: `SectionGlyph.tsx`, `SkillGrid.tsx`, `Reveal.tsx` and its styles, the Newsreader fonts and their license, `avatar.jpg`, `sepsis-auroc.png`, `logos/vinsmart-future.jpg`, both certificate PDFs, and `google-gemini.jpg`. They remain in git history.
-- Navbar: on phones it is now a floating card, and the menu opens as a second card below it. The owner saw the page show behind the status bar in Safari on an iPhone, above the full-width bar. Two fixes that covered that area worked only with the site in dark mode. The iPhone was in dark appearance. From 768px up, the bar is as before. The card has no shadow in dark mode, where it looked like a glow.
+- Navbar (`src/components/layout/Navbar.tsx`): on phones it is now a floating card, and the menu opens as a second card below it. The owner saw the page show behind the status bar in Safari on an iPhone, above the full-width bar. Two fixes that covered that area worked only with the site in dark mode. The iPhone was in dark appearance. From 768px up, the bar is as before. The card has no shadow in dark mode, where it looked like a glow.
 - `AGENTS.md`, the project brief, and the ideas list match the new design.
 
 ## Modified / uncommitted files
@@ -32,13 +32,14 @@ None. `docs/personal-notes.md` is ignored by git on purpose.
   - All eight anchors, all project anchors, and the three resume PDFs work.
   - In WebKitGTK at 393px: the first screen, the floating navbar after scrolling, the search dialog, and the theme switch.
   - The floating navbar and its menu at 393px in both themes, on a page with the navbar pushed down 59px to stand in for the status bar. A menu link closes the menu and stops below the navbar.
-  - By the owner's screenshots from Safari on an iPhone in dark appearance, before the shadow change: the floating navbar shows whole in both themes. Page content still scrolls behind the status bar there, on purpose.
+  - By the owner, in Safari on an iPhone in dark appearance: the floating navbar shows whole in both themes. Page content still scrolls behind the status bar there, and the owner accepted that. The screenshots are from before the dark-mode shadow was removed.
   - Light is the default. The round light on the desk switches the theme and saves the choice.
   - The Research switch shows 58.3/25.0, 82.0/26.5, and 88.5/47.9 for the three states tried, as in the table below it.
   - The project filter, a desk link to a card the filter had hidden, the prepared questions, the honors pictures, and the command menu.
   - For print, all accordions open and all project cards show after a filter was used. Without JavaScript, the first screen shows.
 - Not verified:
-  - The site in Safari and Firefox. Only the owner can check this for now.
+  - The site in Firefox, and in Safari on a Mac. No agent has checked it there.
+  - The dark-mode navbar without its shadow, on a real iPhone. It was seen in Chromium and WebKitGTK.
   - The updated `git-committer` agent. It has not been run since its trailer changed.
   - How `docs/` looks and links as a vault in Obsidian. No agent has opened it there.
 
@@ -50,6 +51,5 @@ None. `docs/personal-notes.md` is ignored by git on purpose.
 - `pdftotext` is not installed on the owner's Mac, so a scan that uses it finds nothing and looks clean. Extract the text with macOS PDFKit (Swift), and confirm that the output is not empty.
 
 ## Next steps
-1. Owner: say whether the floating navbar on the iPhone is fine as it is.
-2. Owner, optional: send a natural photo, and one or two sentences on why health data. An agent then adds them.
-3. Owner: wake the RoofWatt demo before sending applications.
+1. Owner, optional: send a natural photo, and one or two sentences on why health data. An agent then adds the photo under `public/images/` and the sentences to `src/content/resume.ts`.
+2. Owner: wake the RoofWatt demo before sending applications.
