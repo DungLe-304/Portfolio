@@ -26,7 +26,7 @@ export default async function OpenGraphImage() {
           style={{ position: "absolute", left: 0, top: 118 }}
         />
         <div style={{ position: "absolute", left: 24, right: 24, top: 22, display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 48, letterSpacing: "-0.02em", lineHeight: 1.1 }}>{resume.tagline}</div>
+          <div style={{ fontSize: 42, letterSpacing: "-0.02em", lineHeight: 1.1 }}>{resume.tagline}</div>
           <div style={{ fontSize: 28, color: "#4a5a64" }}>{`${resume.name}, data science portfolio`}</div>
         </div>
       </div>
