@@ -46,7 +46,7 @@ Display type is Gabarito, and text is Geist. Accent is the red of the first robo
 - Content is readable without JavaScript and in print: filters only hide after a click, and all `<details>` open for print.
 - WCAG AA text contrast, visible focus, reduced motion respected.
 - These links keep working: `/documents/DungLe_Resume.pdf`, `/documents/dung-le-resume.pdf`, `/documents/DungLe_Resume_HealthcareResearch.pdf`, all eight section anchors, and the project anchors such as `#coding-agent-teamwork`.
-- The owner's photo sits beside the intro, and the text wraps around it. Below 1024px it is a closer, square view.
+- The first screen has no photo. The owner's photo is in Contact, beside "Pass me a note", and above it below 640px.
 - On phones the navbar is a floating card, and its menu is a second card below it.
 - On phones the scene is 820px wide, starts centered, and scrolls sideways inside its own frame.
 
