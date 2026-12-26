@@ -1,9 +1,9 @@
 ---
-updated: 2026-12-25 04:33
+updated: 2026-12-25 18:30
 last_agent: Claude Code
-status: wrapped up
+status: in progress
 branch: claude/project-thread-ndq3nh
-commit: 97d044f
+commit: a2aa347
 ---
 
 # Handoff
@@ -19,6 +19,7 @@ The site is redesigned as "The desk", the direction the owner picked from two mo
 - `src/content/resume.ts`: shorter summaries and the new intro. The VinSmart bullets are word for word as before, and no claim was added.
 - Deleted with the owner's approval, because nothing in the site uses them: `SectionGlyph.tsx`, `SkillGrid.tsx`, `Reveal.tsx` and its styles, the Newsreader fonts and their license, `avatar.jpg`, `sepsis-auroc.png`, `logos/vinsmart-future.jpg`, both certificate PDFs, and `google-gemini.jpg`. They remain in git history.
 - Navbar (`src/components/layout/Navbar.tsx`): on phones it is now a floating card, and the menu opens as a second card below it. The owner saw the page show behind the status bar in Safari on an iPhone, above the full-width bar. Two fixes that covered that area worked only with the site in dark mode. The iPhone was in dark appearance. From 768px up, the bar is as before. The card has no shadow in dark mode, where it looked like a glow.
+- The owner's new photo is beside the intro (`public/images/portrait.jpg`, `src/components/sections/Hero.tsx`). It is cropped to leave out another person and a bag, and not retouched.
 - `AGENTS.md`, the project brief, and the ideas list match the new design.
 
 ## Modified / uncommitted files
@@ -33,6 +34,7 @@ None. `docs/personal-notes.md` is ignored by git on purpose.
   - In WebKitGTK at 393px: the first screen, the floating navbar after scrolling, the search dialog, and the theme switch.
   - The floating navbar and its menu at 393px in both themes, on a page with the navbar pushed down 59px to stand in for the status bar. A menu link closes the menu and stops below the navbar.
   - By the owner, in Safari on an iPhone in dark appearance: the floating navbar shows whole in both themes. Page content still scrolls behind the status bar there, and the owner accepted that. The screenshots are from before the dark-mode shadow was removed.
+  - The photo beside the intro at 320, 393, 768, 1024, and 1440px in both themes.
   - Light is the default. The round light on the desk switches the theme and saves the choice.
   - The Research switch shows 58.3/25.0, 82.0/26.5, and 88.5/47.9 for the three states tried, as in the table below it.
   - The project filter, a desk link to a card the filter had hidden, the prepared questions, the honors pictures, and the command menu.
@@ -51,5 +53,6 @@ None. `docs/personal-notes.md` is ignored by git on purpose.
 - `pdftotext` is not installed on the owner's Mac, so a scan that uses it finds nothing and looks clean. Extract the text with macOS PDFKit (Swift), and confirm that the output is not empty.
 
 ## Next steps
-1. Owner, optional: send a natural photo, and one or two sentences on why health data. An agent then adds the photo under `public/images/` and the sentences to `src/content/resume.ts`.
-2. Owner: wake the RoofWatt demo before sending applications.
+1. Owner: choose the headline (`tagline` in `src/content/resume.ts`). The current one is "It works on my data. Let me check it on yours." The agent suggested "It worked on my data. Will it work on yours?" The profile README uses the same line.
+2. Owner, optional: send one or two sentences on why health data. An agent then adds them to `src/content/resume.ts`.
+3. Owner: wake the RoofWatt demo before sending applications.
