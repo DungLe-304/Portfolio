@@ -1,4 +1,3 @@
-import Image from "next/image";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Desk from "@/components/ui/Desk";
 import { deskQuestions, deskSpots } from "@/content/desk";
@@ -19,25 +18,13 @@ export default function Hero() {
           {tagline}
         </h1>
         <div className="lg:col-span-6">
-          {/* The text wraps around the photo. Phones get a closer, square view of it. */}
-          <div className="float-left mb-1.5 mr-4 mt-1.5 h-24 w-24 overflow-hidden rounded-card lg:mr-6 lg:h-40 lg:w-32">
-            <Image
-              src="/images/portrait.jpg"
-              alt={`Portrait of ${name}`}
-              width={800}
-              height={1000}
-              sizes="128px"
-              loading="eager"
-              className="origin-top scale-[1.33] lg:scale-100"
-            />
-          </div>
           <p className="max-w-prose text-lg leading-relaxed">
             <strong className="font-semibold">
               Hi, I&apos;m {name}, or {alias.split(" ")[0]}.
             </strong>{" "}
             {intro}
           </p>
-          <ul className="clear-left flex flex-wrap gap-2.5 pt-5">
+          <ul className="mt-5 flex flex-wrap gap-2.5">
             {heroActions.map((action, index) => (
               <li key={action.href}>
                 <ButtonLink link={action} variant={index === 0 ? "primary" : "secondary"} />
