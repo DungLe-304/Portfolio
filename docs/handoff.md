@@ -1,9 +1,9 @@
 ---
-updated: 2026-12-25 18:40
+updated: 2026-12-25 18:45
 last_agent: Claude Code
 status: in progress
 branch: claude/project-thread-ndq3nh
-commit: b10ee61
+commit: edbd645
 ---
 
 # Handoff
@@ -20,7 +20,7 @@ The site is redesigned as "The desk", the direction the owner picked from two mo
 - Deleted with the owner's approval, because nothing in the site uses them: `SectionGlyph.tsx`, `SkillGrid.tsx`, `Reveal.tsx` and its styles, the Newsreader fonts and their license, `avatar.jpg`, `sepsis-auroc.png`, `logos/vinsmart-future.jpg`, both certificate PDFs, and `google-gemini.jpg`. They remain in git history.
 - Navbar (`src/components/layout/Navbar.tsx`): on phones it is now a floating card, and the menu opens as a second card below it. The owner saw the page show behind the status bar in Safari on an iPhone, above the full-width bar. Two fixes that covered that area worked only with the site in dark mode. The iPhone was in dark appearance. From 768px up, the bar is as before. The card has no shadow in dark mode, where it looked like a glow.
 - The owner's new photo is beside the intro (`public/images/portrait.jpg`, `src/components/sections/Hero.tsx`). It is cropped to leave out another person and a bag, and not retouched.
-- New headline, chosen by the owner: "All models are wrong. I look for the useful ones." (`tagline` in `src/content/resume.ts`). It also shows on the Open Graph image.
+- New headline, chosen by the owner: "Essentially, all models are wrong. I look for the useful ones." (`tagline` in `src/content/resume.ts`). It also shows on the Open Graph image.
 - `AGENTS.md`, the project brief, and the ideas list match the new design.
 
 ## Modified / uncommitted files

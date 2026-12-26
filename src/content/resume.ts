@@ -149,7 +149,7 @@ const generalResumeLink: ContentLink = {
 export const resume: Resume = {
   name: "Dung C. Le",
   alias: "Tony Le",
-  tagline: "All models are wrong. I look for the useful ones.",
+  tagline: "Essentially, all models are wrong. I look for the useful ones.",
   intro:
     "I'm a Data Science junior at Truman State University and a former data analyst intern at Vingroup. I test whether health data models still hold up at a new hospital. For Summer 2027, I'm looking for a research position or a data internship.",
   location: "Kirksville, MO · Open to relocation",
