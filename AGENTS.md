@@ -28,7 +28,7 @@ src/content/desk.ts      Desk objects, their links, and the prepared questions
 src/lib/theme.ts         Reads and switches the theme
 src/styles/globals.css   Tailwind entry, theme variables, print styles
 src/types/               Ambient type declarations
-public/images/           desk/, projects/, awards/, certifications/
+public/images/           portrait.jpg, desk/, projects/, awards/, certifications/
 public/documents/        Resumes, pitch deck
 docs/                    Obsidian vault: brief, handoff, devlog/, decisions/, ideas
 docs/superpowers/        Design specs, plan, and mockups
