@@ -18,7 +18,7 @@ Goals and scope: `docs/project-brief.md`.
 ```text
 src/app/                 Root layout, metadata, page, sitemap, robots, icon, Open Graph image, fonts/
 src/components/layout/   Navbar, Footer
-src/components/sections/ Hero, Research, Projects, Experience, Leadership, Education, Skills, Honors, Contact
+src/components/sections/ Hero, Experience, Research, Projects, Leadership, Education, Skills, Honors, Contact
 src/components/ui/       Desk, OutcomeExplorer, ProjectFilter, RoleRow, ThemedImage,
                          ReportSection, ButtonLink, TextLink, CommandMenu, BarChart,
                          IntervalChart, ProjectMeta, ImageDialog, ThemeToggle, Mark,

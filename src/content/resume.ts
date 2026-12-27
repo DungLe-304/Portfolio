@@ -156,17 +156,17 @@ export const resume: Resume = {
   summary:
     "Data Science student at Truman State University seeking a Summer 2027 research position in statistics and machine learning for health data.",
   nav: [
+    { label: "Experience", href: "#experience" },
     { label: "Research", href: "#research" },
     { label: "Projects", href: "#projects" },
-    { label: "Experience", href: "#experience" },
     { label: "Skills", href: "#skills" },
     { label: "Contact", href: "#contact" },
   ],
   // Every section anchor, in page order, for the command menu.
   sections: [
+    { label: "Experience", href: "#experience" },
     { label: "Research", href: "#research" },
     { label: "Projects", href: "#projects" },
-    { label: "Experience", href: "#experience" },
     { label: "Leadership", href: "#leadership" },
     { label: "Education", href: "#education" },
     { label: "Skills", href: "#skills" },

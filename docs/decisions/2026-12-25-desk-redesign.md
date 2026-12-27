@@ -20,7 +20,7 @@ A. The desk. It replaces the look and page order of [[2026-11-24-paper-first-red
 The owner's pick. It was recommended because it matches the README the owner likes, is easy to read for professors and recruiters, and does not look like the reference site.
 
 ## Consequences
-- Projects now come before Experience, and Leadership and Education sit under Experience.
+- Projects came before Experience at first, with Leadership and Education under it. On 2026-12-26 the owner moved Experience to the top, right under the first screen. Leadership and Education stay after Projects.
 - The desk colors in `src/styles/globals.css` must match `public/images/desk/*.svg`.
 - When the README picture changes, rebuild the site's pictures too.
 - The ID photo was deleted. On 2026-12-25 the owner sent a natural one, the same as on LinkedIn, and first chose the place beside the intro. After seeing both, the owner moved it to Contact, and it shows only there.

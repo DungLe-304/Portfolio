@@ -24,9 +24,9 @@ export default function Home() {
       />
       <main id="main">
         <Hero />
+        <Experience />
         <Research />
         <Projects />
-        <Experience />
         <Leadership />
         <Education />
         <Skills />
