@@ -289,7 +289,7 @@ export const resume: Resume = {
       bullets: [
         "Traced Gemini's wrong-language transcripts mainly to running mode (100% of calls online vs. 52% offline) by transcribing 46 calls by hand and labeling each for noise.",
         "Found that Gipformer's word error rate was about half of Gemini's (0.32 vs. 0.65) by scoring both on 35 clean calls.",
-        "Attributed ~16% of 4,583 word errors to inconsistent spelling of filler words by sorting the errors in 54 calls by type; reported results in an HTML dashboard.",
+        "Attributed ~16% of 4,583 word errors to inconsistent spelling of filler words by sorting the errors in 54 calls by type; reported results in an HTML dashboard and Power BI.",
         "Measured a higher average word error rate for customers than for agents (4.1% vs. 1.8%) across 27 calls by building a Pyannote pipeline that separates and scores each speaker.",
         "Explored 3,500 labeled audio/transcript pairs (74% usable) as groundwork for a planned classifier to screen training data.",
         "Worked with Azure Blob Storage in the team's data workflows: downloaded call recordings and data, read and analyzed them in Python, and uploaded the results back.",
