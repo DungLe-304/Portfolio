@@ -22,6 +22,6 @@ The healthcare resume matches the main goal in [[2026-12-18-health-research-posi
 Standing rules from the same period:
 - `dung-le-resume.pdf` is an unlinked copy of `DungLe_Resume.pdf` that keeps old links working. Update both together.
 - The LaTeX source stays outside the repo, with the owner. The PDFs in `public/documents/` are compiled copies.
-- VinSmart Future bullets match the resume word for word, except the Azure Blob Storage bullet. The owner confirmed that work and asked for it back on 2026-12-26, and the current resumes do not have it. The owner cannot support the earlier claims about this role, so never restore them from git history. History is not to be rewritten.
+- VinSmart Future bullets match the resume word for word, except the Azure Blob Storage bullet. The owner confirmed that work and asked for it back on 2026-12-26. The resumes have a shorter version, so that each stays on one page. The owner cannot support the earlier claims about this role, so never restore them from git history. History is not to be rewritten.
 - The supermarket data is not Walmart's, so the project is not called "Walmart". It credits its source tutorial.
 - Whether to show coursework on the site is open again: see [[handoff]].

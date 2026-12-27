@@ -14,7 +14,7 @@ Not recorded.
 ## Decision
 - Target roles are data analyst, data science, and data engineering internships. The headline, availability, and intro stay focused on health data research.
 - Coding Agent Teamwork is on the site, right after RoofWatt.
-- PyTorch, FastAPI, Flask, MongoDB, TypeScript, and Azure are removed from the site's skills. The other skills stay.
+- PyTorch, FastAPI, Flask, MongoDB, TypeScript, and Azure are removed from the site's skills. The other skills stay. On 2026-12-26 the owner added Azure Blob Storage back, with the internship work behind it.
 - The SAT results lead with the 18.5-point public/private gap. The correlations (r) stay only in the chart.
 
 ## Reasoning

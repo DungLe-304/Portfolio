@@ -465,7 +465,7 @@ export const resume: Resume = {
       name: "Data & ML libraries",
       items: ["pandas", "NumPy", "scikit-learn", "LightGBM", "SHAP", "SciPy", "Statsmodels"],
     },
-    { name: "Data engineering", items: ["ETL", "Airflow", "dbt", "Docker", "CI/CD"] },
+    { name: "Data engineering", items: ["ETL", "Airflow", "dbt", "Docker", "Azure Blob Storage", "CI/CD"] },
     {
       name: "Languages & tools",
       items: [
