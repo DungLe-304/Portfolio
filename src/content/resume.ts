@@ -292,7 +292,7 @@ export const resume: Resume = {
         "Attributed ~16% of 4,583 word errors to inconsistent spelling of filler words by sorting the errors in 54 calls by type; reported results in an HTML dashboard.",
         "Measured a higher average word error rate for customers than for agents (4.1% vs. 1.8%) across 27 calls by building a Pyannote pipeline that separates and scores each speaker.",
         "Explored 3,500 labeled audio/transcript pairs (74% usable) as groundwork for a planned classifier to screen training data.",
-        "Downloaded call recordings and data from Azure Blob Storage, read and analyzed them in Python, and uploaded the results back.",
+        "Worked with Azure Blob Storage in the team's data workflows: downloaded call recordings and data, read and analyzed them in Python, and uploaded the results back.",
       ],
     },
     {
