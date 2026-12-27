@@ -1,9 +1,9 @@
 ---
-updated: 2026-12-25 18:50
+updated: 2026-12-26 21:05
 last_agent: Claude Code
 status: in progress
 branch: claude/project-thread-ndq3nh
-commit: 56933a2
+commit: b4f498e
 ---
 
 # Handoff
@@ -14,7 +14,7 @@ Goals: [[project-brief]]. Design: [[2026-12-25-desk-design]]. Owner decisions: [
 The site is redesigned as "The desk", the direction the owner picked from two mockups, to match the profile README (`DungLe-304/DungLe-304`). The owner approved the result on 2026-12-25. Nothing is left to build unless the owner asks.
 
 ## Done this session
-- Every section, the navbar, the footer, the theme colors, the fonts, the icon, and the Open Graph image are redesigned. New page order: Research, Projects, Experience, Leadership, Education, Skills, Honors, Contact.
+- Every section, the navbar, the footer, the theme colors, the fonts, the icon, and the Open Graph image are redesigned. Page order since 2026-12-26, when the owner moved Experience to the top: Experience, Research, Projects, Leadership, Education, Skills, Honors, Contact. The menu and the command menu list them in this order, and Leadership now has a full-size heading.
 - New: the clickable desk with prepared questions, the hospital and model switch in Research, the project filter, and a data picture on each project card.
 - `src/content/resume.ts`: shorter summaries and the new intro. The VinSmart bullets are word for word as before, and no claim was added.
 - Deleted with the owner's approval, because nothing in the site uses them: `SectionGlyph.tsx`, `SkillGrid.tsx`, `Reveal.tsx` and its styles, the Newsreader fonts and their license, `avatar.jpg`, `sepsis-auroc.png`, `logos/vinsmart-future.jpg`, both certificate PDFs, and `google-gemini.jpg`. They remain in git history.
@@ -31,6 +31,7 @@ None. `docs/personal-notes.md` is ignored by git on purpose.
 - Verified (Chromium, local production build, unless a line says otherwise):
   - No sideways scroll from 320px to 1920px, and no console warnings or errors at 375px and 1440px in both themes.
   - axe-core finds no WCAG A or AA problem at 375px and 1440px in both themes, with every accordion open.
+  - The page in the new order at 320, 393, 768, and 1440px in both themes. The Experience, Research, and Leadership links stop below the navbar.
   - All eight anchors, all project anchors, and the three resume PDFs work.
   - In WebKitGTK at 393px: the first screen, the floating navbar after scrolling, the search dialog, and the theme switch.
   - The floating navbar and its menu at 393px in both themes, on a page with the navbar pushed down 59px to stand in for the status bar. A menu link closes the menu and stops below the navbar.

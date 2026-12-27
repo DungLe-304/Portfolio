@@ -4,7 +4,7 @@ import { resume } from "@/content/resume";
 
 export default function Leadership() {
   return (
-    <ReportSection id="leadership" title="Leadership" ground="wall" variant="sub">
+    <ReportSection id="leadership" title="Leadership" ground="wall">
       <ol>
         {resume.leadership.map((role) => (
           <RoleRow key={role.title} period={role.period} title={role.title} org={role.org}>

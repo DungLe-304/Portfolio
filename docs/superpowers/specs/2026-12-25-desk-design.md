@@ -28,9 +28,10 @@ Each section takes an object or a surface from the desk.
 | Section | Ground | What it does |
 | --- | --- | --- |
 | Hero | Wall, wood | Tagline, intro, resumes, and the scene. Objects link to the work they stand for. The round light switches day and night, and the orb opens prepared questions |
+| Experience | Wall | Date and role rows. The internship leads with three numbers, and its resume bullets are in a `<details>` |
 | Research | Monitor (dark) | 100-dot grids for septic patients caught and false alerts. The visitor switches the hospital and the model. AUROC chart, findings, method, and limits follow |
 | Projects | Paper | Four cards with a data picture, a type filter, and the full method and results in a native `<details>` |
-| Experience, Leadership, Education | Wall | Date and role rows. The internship leads with three numbers, and its resume bullets are in a `<details>` |
+| Leadership, Education | Wall | Date and role rows, as in Experience |
 | Skills | Paper | Five books stacked on a shelf, with the skills printed on the spines |
 | Honors | Paper | Framed pictures on a shelf that open full size |
 | Contact | Wall, wood | The three robots pass a note |
