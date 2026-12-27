@@ -1,9 +1,9 @@
 ---
-updated: 2026-12-26 21:25
+updated: 2026-12-26 21:30
 last_agent: Claude Code
 status: in progress
 branch: claude/project-thread-ndq3nh
-commit: 7e6bddc
+commit: b519fc9
 ---
 
 # Handoff
@@ -16,7 +16,7 @@ The site is redesigned as "The desk", the direction the owner picked from two mo
 ## Done this session
 - Every section, the navbar, the footer, the theme colors, the fonts, the icon, and the Open Graph image are redesigned. Page order since 2026-12-26, when the owner moved Experience to the top: Experience, Research, Projects, Leadership, Education, Skills, Honors, Contact. The menu and the command menu list them in this order, and Leadership now has a full-size heading.
 - New: the clickable desk with prepared questions, the hospital and model switch in Research, the project filter, and a data picture on each project card.
-- `src/content/resume.ts`: shorter summaries and the new intro. The five VinSmart bullets from the resume are word for word as before. On 2026-12-26 the owner asked for Azure back, and then said what the work was, so there is a sixth bullet: "Worked with Azure Blob Storage in the team's data workflows: downloaded call recordings and data, read and analyzed them in Python, and uploaded the results back." Both resumes have a one-line version of it and list Azure Blob Storage in their skills, and so does Skills on the site. The three PDFs in `public/documents/` are the new versions, each one page.
+- `src/content/resume.ts`: shorter summaries and the new intro. The five VinSmart bullets from the resume are word for word as before. On 2026-12-26 the owner asked for Azure back, and then said what the work was, so there is a sixth bullet: "Worked with Azure Blob Storage in the team's data workflows: downloaded call recordings and data, read and analyzed them in Python, and uploaded the results back." Both resumes have a one-line version of it and list Azure Blob Storage in their skills, and so does Skills on the site. The three PDFs in `public/documents/` are the new versions, each one page, with Technical Skills as the last section, as the owner asked.
 - Deleted with the owner's approval, because nothing in the site uses them: `SectionGlyph.tsx`, `SkillGrid.tsx`, `Reveal.tsx` and its styles, the Newsreader fonts and their license, `avatar.jpg`, `sepsis-auroc.png`, `logos/vinsmart-future.jpg`, both certificate PDFs, and `google-gemini.jpg`. They remain in git history.
 - Navbar (`src/components/layout/Navbar.tsx`): on phones it is now a floating card, and the menu opens as a second card below it. The owner saw the page show behind the status bar in Safari on an iPhone, above the full-width bar. Two fixes that covered that area worked only with the site in dark mode. The iPhone was in dark appearance. From 768px up, the bar is as before. The card has no shadow in dark mode, where it looked like a glow.
 - The owner's new photo is in Contact, "Pass me a note" (`public/images/portrait.jpg`, `src/components/sections/Contact.tsx`). It was beside the intro first, and the owner then moved it. It is cropped to leave out another person and a bag, and not retouched.
