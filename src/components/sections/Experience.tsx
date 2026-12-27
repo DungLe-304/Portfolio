@@ -39,7 +39,7 @@ function RoleBody({ role: { bullets, summary, stats } }: RoleBodyProps) {
       </dl>
       <details className="mt-3">
         <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-accent underline underline-offset-4">
-          Read all {bullets.length} results
+          Read all {bullets.length} points
         </summary>
         <Bullets items={bullets} />
       </details>
